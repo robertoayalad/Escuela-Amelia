@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Los Triángulos — Práctica</title>
+  <link rel="stylesheet" href="../actividad.css">
+<style>
+  body { margin:0; background:#f7f2ea; }
+  #tri { font-family: Arial, sans-serif; max-width:760px; margin:0 auto; padding:18px 18px 40px; color:#2a2230; font-size:19px; line-height:1.45; box-sizing:border-box; }
+  #tri * { box-sizing:border-box; }
+  #tri h1 { color:#9b1c32; text-align:center; font-size:34px; margin:12px 0 4px; }
+  #tri .sub { text-align:center; color:#6b5d55; margin:0 0 16px; }
+  #tri .aviso { background:#fff6df; border:2px solid #c8922a; border-radius:14px; padding:12px 16px; margin:0 0 18px; }
+  #tri .total { position:sticky; top:0; z-index:5; background:#9b1c32; color:#fff; border-radius:14px; padding:10px 16px; font-weight:bold; font-size:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; margin:0 0 20px; box-shadow:0 4px 12px #9b1c3240; }
+  #tri .total .parts { font-weight:normal; font-size:15px; opacity:.95; flex-basis:100%; }
+  #tri .card { background:#fff; border:1px solid #ecdcc8; border-radius:18px; padding:20px; margin:0 0 22px; box-shadow:0 4px 16px #5a2a1a10; }
+  #tri h2 { color:#9b1c32; font-size:26px; margin:0 0 4px; display:flex; align-items:center; gap:10px; }
+  #tri h2 .n { display:inline-flex; width:34px; height:34px; border-radius:50%; background:#9b1c32; color:#fff; font-size:18px; align-items:center; justify-content:center; flex:none; }
+  #tri .instr { color:#6b5d55; margin:0 0 14px; font-size:17px; }
+  /* Guía */
+  #tri .guia-fig { margin:0; border-radius:14px; overflow:hidden; border:2px solid #ecdcc8; background:#fffaf2; cursor:zoom-in; position:relative; }
+  #tri .guia-fig img { display:block; width:100%; height:auto; }
+  #tri .guia-fig .lupa { position:absolute; right:10px; bottom:10px; background:#9b1c32; color:#fff; border-radius:999px; padding:6px 12px; font-size:15px; font-weight:bold; box-shadow:0 2px 8px #0003; }
+  #tri .guia-vacia { display:none; aspect-ratio:3/4; max-height:420px; width:100%; align-items:center; justify-content:center; flex-direction:column; gap:10px; color:#8a7a70; text-align:center; padding:20px; background:repeating-linear-gradient(45deg,#fffaf2,#fffaf2 14px,#f8efe2 14px,#f8efe2 28px); }
+  #tri .guia-fig.sin-foto { cursor:default; }
+  #tri .guia-fig.sin-foto img, #tri .guia-fig.sin-foto .lupa { display:none; }
+  #tri .guia-fig.sin-foto .guia-vacia { display:flex; }
+  .visor { position:fixed; inset:0; background:#1b1218ee; z-index:50; display:none; flex-direction:column; }
+  .visor.abierto { display:flex; }
+  .visor .barra { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; font-family:Arial,sans-serif; }
+  .visor button, .visor a { font-size:17px; font-weight:bold; border-radius:12px; padding:10px 16px; border:2px solid #fff; background:transparent; color:#fff; text-decoration:none; cursor:pointer; min-height:44px; }
+  .visor .lienzo { flex:1; overflow:auto; -webkit-overflow-scrolling:touch; display:flex; align-items:flex-start; justify-content:center; padding:0 8px 16px; }
+  .visor img { width:100%; max-width:900px; height:auto; touch-action:pinch-zoom pan-x pan-y; cursor:zoom-in; border-radius:8px; }
+  .visor.zoom img { width:220%; max-width:none; cursor:zoom-out; }
+  /* Resumen */
+  #tri .grupo { font-weight:bold; color:#3d2c74; margin:14px 0 8px; font-size:18px; }
+  #tri .tipos { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  #tri .tipo { background:#fffaf2; border:2px solid #ecdcc8; border-radius:14px; padding:8px 8px 10px; text-align:center; }
+  #tri .tipo svg { width:100%; height:auto; max-height:110px; }
+  #tri .tipo b { display:block; color:#9b1c32; font-size:16px; }
+  #tri .tipo span { display:block; font-size:14px; color:#4e4248; line-height:1.3; margin-top:3px; }
+  #tri .gen { margin:14px 0 0; padding-left:22px; }
+  #tri .gen li { margin:4px 0; }
+  #tri .suma { margin:16px 0 0; background:#9b1c32; color:#fff; border-radius:16px; padding:14px; text-align:center; font-size:20px; box-shadow:4px 4px 0 #c8922a; }
+  #tri .suma strong { display:block; font-size:46px; line-height:1.1; color:#ffe9a8; }
+  #tri .recuerda { margin:16px 0 0; background:#fff6df; border-left:6px solid #c8922a; border-radius:10px; padding:12px 14px; }
+  /* Ejercicios */
+  #tri .item { border:2px solid #ecdcc8; border-radius:14px; padding:12px; margin:0 0 12px; background:#fffdf9; }
+  #tri .item.ok { border-color:#29a45c; background:#effaf2; }
+  #tri .item.bad { border-color:#df5555; background:#fff3f3; }
+  #tri .fila { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  #tri .fig { flex:0 0 150px; }
+  #tri .fig svg { width:150px; height:auto; display:block; }
+  #tri .resp { flex:1 1 220px; min-width:0; }
+  #tri .pq { font-weight:bold; margin:0 0 8px; }
+  #tri .opts { display:flex; flex-wrap:wrap; gap:8px; }
+  #tri .opt { font:inherit; font-size:17px; border:2px solid #d8c6b0; background:#fff; color:#2a2230; border-radius:12px; padding:10px 14px; min-height:46px; cursor:pointer; touch-action:manipulation; }
+  #tri .opt.sel { border-color:#9b1c32; background:#fbe6ea; font-weight:bold; }
+  #tri .item.ok .opt.sel { border-color:#29a45c; background:#d9f3e1; }
+  #tri .item.bad .opt.sel { border-color:#df5555; background:#ffe0e0; }
+  #tri .lbl { font-size:15px; color:#6b5d55; margin:8px 0 4px; }
+  #tri input.num { font:inherit; font-size:22px; width:110px; padding:8px 10px; border:2px solid #d8c6b0; border-radius:12px; text-align:center; }
+  #tri .fb { display:none; margin:8px 0 0; font-size:16px; }
+  #tri .item.ok .fb { display:block; color:#1f7a45; }
+  #tri .item.bad .fb { display:block; color:#a33030; }
+  #tri .vf .fila { justify-content:space-between; }
+  #tri .vf .pq { font-weight:normal; flex:1 1 260px; margin:0; }
+  #tri .acciones { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  #tri .btn { font:inherit; font-size:20px; font-weight:bold; border:none; border-radius:14px; padding:14px 26px; cursor:pointer; background:#2e7d4f; color:#fff; min-height:52px; }
+  #tri .btn.sec { background:#efe5d8; color:#2a2230; font-weight:normal; }
+  #tri .resultado { display:none; text-align:center; margin:18px 0 0; }
+  #tri .resultado.visible { display:block; }
+  #tri .resultado .grande { font-size:52px; font-weight:bold; color:#9b1c32; line-height:1.1; }
+  #tri .resultado .msg { margin:6px 0 0; }
+  #tri .resultado .fecha { color:#6b5d55; font-size:15px; margin-top:6px; }
+  @media (max-width:560px) {
+    #tri { padding:12px 12px 32px; font-size:18px; }
+    #tri h1 { font-size:30px; }
+    #tri .card { padding:14px; }
+    #tri .total { position:static; font-size:18px; }
+    #tri .tipos { gap:6px; }
+    #tri .tipo { padding:6px 4px 8px; }
+    #tri .tipo b { font-size:14px; }
+    #tri .tipo span { font-size:12.5px; }
+    #tri .fig { flex-basis:100%; display:flex; justify-content:center; }
+    #tri .fig svg { width:180px; }
+  }
+</style>
+</head>
+<body>
+<nav class="portal-volver" aria-label="Inicio"><a href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><polygon points="36,4 14,36 30,36 22,60 54,26 36,28" fill="#c8922a"/></svg>← Volver al inicio</a></nav>
+
+<div id="tri">
+  <h1>Los Triángulos</h1>
+  <p class="sub">Se clasifican según la medida de sus lados y de sus ángulos.</p>
+
+  <section class="card" id="guia">
+    <h2>Guía de estudio</h2>
+    <p class="instr">La hoja de la escuela. Tócala para verla en grande.</p>
+    <figure class="guia-fig" id="guiaFig" role="button" tabindex="0" aria-label="Ver la guía en grande">
+      <img id="guiaImg" src="img/guia-triangulos.jpg" alt="Guía de estudio: Los Triángulos">
+      <span class="lupa">Ver en grande</span>
+      <div class="guia-vacia"><svg width="64" height="56" viewBox="0 0 64 56" aria-hidden="true"><polygon points="32,4 60,52 4,52" fill="none" stroke="#c8922a" stroke-width="4" stroke-linejoin="round"/></svg><div>Aquí irá la foto de la guía «Los Triángulos».</div></div>
+    </figure>
+  </section>
+
+  <section class="card" id="resumen">
+    <h2>Resumen</h2>
+    <div class="grupo">Según la medida de sus lados</div>
+    <div class="tipos" id="tiposLados"></div>
+    <div class="grupo">Según la medida de sus ángulos</div>
+    <div class="tipos" id="tiposAngulos"></div>
+    <div class="grupo">Características generales</div>
+    <ul class="gen">
+      <li>Sus tres ángulos internos suman 180°.</li>
+      <li>Tienen tres lados.</li>
+      <li>Pueden tener lados y ángulos iguales o diferentes.</li>
+    </ul>
+    <div class="suma">La suma de sus ángulos internos es de:<strong>180°</strong></div>
+    <div class="recuerda"><b>Recuerda:</b> Un triángulo puede ser equilátero, isósceles o escaleno, y también puede ser acutángulo, rectángulo u obtusángulo.</div>
+  </section>
+
+  <div class="aviso"><b>Al terminar, toma una captura del puntaje.</b> Contesta todo y pulsa <b>Revisar</b> al final. Lo que salga en rojo lo puedes corregir y volver a revisar.</div>
+  <div class="total" id="total"><span>Puntaje total</span><span id="totNum">– / 24</span><span class="parts" id="totParts">Lados: – · Ángulos: – · Ángulo que falta: – · V o F: – · Doble: –</span></div>
+
+  <section class="card" id="e1">
+    <h2><span class="n">1</span>¿Cómo son sus lados?</h2>
+    <p class="instr">Las rayitas marcan los lados iguales. Elige: equilátero, isósceles o escaleno.</p>
+    <div id="e1q"></div>
+  </section>
+
+  <section class="card" id="e2">
+    <h2><span class="n">2</span>¿Cómo son sus ángulos?</h2>
+    <p class="instr">Mira la medida de los ángulos. Elige: acutángulo, rectángulo u obtusángulo.</p>
+    <div id="e2q"></div>
+  </section>
+
+  <section class="card" id="e3">
+    <h2><span class="n">3</span>El ángulo que falta</h2>
+    <p class="instr">Los tres ángulos suman 180°. Resta los dos que ves y escribe el que falta.</p>
+    <div id="e3q"></div>
+  </section>
+
+  <section class="card vf" id="e4">
+    <h2><span class="n">4</span>Verdadero o falso</h2>
+    <p class="instr">Lee cada frase y elige V (verdadero) o F (falso).</p>
+    <div id="e4q"></div>
+  </section>
+
+  <section class="card" id="e5">
+    <h2><span class="n">5</span>Doble clasificación</h2>
+    <p class="instr">Cada triángulo tiene dos nombres: uno por sus lados y otro por sus ángulos.</p>
+    <div id="e5q"></div>
+  </section>
+
+  <section class="card">
+    <div class="acciones"><button class="btn" id="revisar" type="button">Revisar</button><button class="btn sec" id="reiniciar" type="button">Volver a empezar</button></div>
+    <div class="resultado" id="resultado"><div>Puntaje</div><div class="grande" id="resNum"></div><div class="msg" id="resMsg"></div><div class="fecha" id="resFecha"></div></div>
+  </section>
+</div>
+
+<div class="visor" id="visor" aria-hidden="true">
+  <div class="barra"><button type="button" id="visorZoom">Acercar</button><a href="img/guia-triangulos.jpg" target="_blank" rel="noopener">Abrir aparte</a><button type="button" id="visorCerrar">Cerrar ✕</button></div>
+  <div class="lienzo" id="visorLienzo"><img id="visorImg" alt="Guía de estudio: Los Triángulos en grande"></div>
+</div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg", RED = "#9b1c32", GOLD = "#c8922a";
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function s(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+
+  /* Dibuja un triángulo con ángulos A (abajo izq.), B (abajo der.), C (arriba). */
+  function tri(A, B, C, o) {
+    o = o || {}; var r = Math.PI / 180, W = 200, H = 160, pad = 26;
+    var c = 1, b = Math.sin(B * r) / Math.sin(C * r);
+    var P = [[0, 0], [c, 0], [b * Math.cos(A * r), b * Math.sin(A * r)]];
+    var xs = P.map(function (p) { return p[0]; }), ys = P.map(function (p) { return p[1]; });
+    var minx = Math.min.apply(0, xs), maxx = Math.max.apply(0, xs), maxy = Math.max.apply(0, ys);
+    var k = Math.min((W - 2 * pad) / (maxx - minx), (H - 2 * pad) / maxy);
+    var ox = (W - (maxx - minx) * k) / 2 - minx * k, oy = H - (H - maxy * k) / 2;
+    var V = P.map(function (p) { return [ox + p[0] * k, oy - p[1] * k]; });
+    var svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Triángulo" });
+    s("polygon", { points: V.map(function (v) { return v.join(","); }).join(" "), fill: o.fill || "#fde8c8", stroke: RED, "stroke-width": 3.5, "stroke-linejoin": "round" }, svg);
+    var ang = [A, B, C];
+    // Lados: lado opuesto a cada vértice. i=0 opuesto a A: V1-V2
+    var sides = [[1, 2], [2, 0], [0, 1]];
+    if (o.ticks) {
+      var groups = {}; ang.forEach(function (a, i) { (groups[a] = groups[a] || []).push(i); });
+      var n = 0;
+      Object.keys(groups).forEach(function (g) { if (groups[g].length < 2) return; n++; groups[g].forEach(function (i) {
+        var p = V[sides[i][0]], q = V[sides[i][1]], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+        var dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+        var cnt = groups[g].length === 3 ? 1 : n;
+        for (var t = 0; t < cnt; t++) { var off = (t - (cnt - 1) / 2) * 7, cx = mx + ux * off, cy = my + uy * off;
+          s("line", { x1: cx - nx * 8, y1: cy - ny * 8, x2: cx + nx * 8, y2: cy + ny * 8, stroke: "#3d2c74", "stroke-width": 3, "stroke-linecap": "round" }, svg); }
+      }); });
+    }
+    if (o.labels) {
+      var cx0 = (V[0][0] + V[1][0] + V[2][0]) / 3, cy0 = (V[0][1] + V[1][1] + V[2][1]) / 3;
+      ang.forEach(function (a, i) {
+        var v = V[i], dx = cx0 - v[0], dy = cy0 - v[1], L = Math.hypot(dx, dy);
+        if (a === 90 && !(o.hide === i)) {
+          var u = V[(i + 1) % 3], w = V[(i + 2) % 3];
+          var e1 = [(u[0] - v[0]) / Math.hypot(u[0] - v[0], u[1] - v[1]), (u[1] - v[1]) / Math.hypot(u[0] - v[0], u[1] - v[1])];
+          var e2 = [(w[0] - v[0]) / Math.hypot(w[0] - v[0], w[1] - v[1]), (w[1] - v[1]) / Math.hypot(w[0] - v[0], w[1] - v[1])];
+          var q = 13; s("path", { d: "M" + (v[0] + e1[0] * q) + " " + (v[1] + e1[1] * q) + " L" + (v[0] + (e1[0] + e2[0]) * q) + " " + (v[1] + (e1[1] + e2[1]) * q) + " L" + (v[0] + e2[0] * q) + " " + (v[1] + e2[1] * q), fill: "none", stroke: RED, "stroke-width": 2 }, svg);
+        }
+        var d = a > 100 ? 26 : (a < 35 ? 44 : 32);
+        var tx = v[0] + dx / L * d, ty = v[1] + dy / L * d + 5;
+        var txt = (o.hide === i) ? "?" : a + "°";
+        var t = s("text", { x: tx, y: ty, "text-anchor": "middle", "font-family": "Arial, sans-serif", "font-size": o.hide === i ? 20 : 15, "font-weight": "bold", fill: o.hide === i ? RED : "#2a2230" }, svg);
+        t.textContent = txt;
+      });
+    }
+    return svg;
+  }
+
+  /* Resumen */
+  var LADOS = [["Equilátero", [60, 60, 60], "Tiene sus tres lados iguales. Sus ángulos miden 60° cada uno."],
+               ["Isósceles", [55, 55, 70], "Tiene dos lados iguales. Dos ángulos son iguales."],
+               ["Escaleno", [70, 30, 80], "Tiene sus tres lados diferentes. Sus ángulos son de diferente medida."]];
+  var ANGS = [["Acutángulo", [60, 50, 70], "Tiene sus tres ángulos menores de 90°."],
+              ["Rectángulo", [90, 30, 60], "Tiene un ángulo igual a 90°."],
+              ["Obtusángulo", [120, 20, 40], "Tiene un ángulo mayor de 90°."]];
+  function tipos(id, arr) { var box = document.getElementById(id); arr.forEach(function (t) {
+    var d = el("div", "tipo"); d.appendChild(tri(t[1][0], t[1][1], t[1][2], { ticks: true, labels: true }));
+    d.appendChild(el("b", null, t[0])); d.appendChild(el("span", null, t[2])); box.appendChild(d); }); }
+  tipos("tiposLados", LADOS); tipos("tiposAngulos", ANGS);
+
+  /* Ejercicios */
+  var ITEMS = [], parts = { e1: [], e2: [], e3: [], e4: [], e5: [] };
+  function choice(container, opts, item, key) {
+    var w = el("div", "opts"); opts.forEach(function (o) {
+      var b = el("button", "opt", o); b.type = "button";
+      b.onclick = function () { w.querySelectorAll(".opt").forEach(function (x) { x.classList.remove("sel"); }); b.classList.add("sel"); item[key || "val"] = o; clearMark(item); };
+      w.appendChild(b); }); container.appendChild(w); return w;
+  }
+  function clearMark(it) { it.box.classList.remove("ok", "bad"); }
+  function mkItem(part, figSvg, q) {
+    var it = { part: part }, box = el("div", "item"), fila = el("div", "fila");
+    if (figSvg) { var f = el("div", "fig"); f.appendChild(figSvg); fila.appendChild(f); }
+    var r = el("div", "resp"); if (q) r.appendChild(el("p", "pq", q)); fila.appendChild(r);
+    box.appendChild(fila); it.fb = el("div", "fb"); box.appendChild(it.fb);
+    it.box = box; it.r = r; document.getElementById(part + "q").appendChild(box); ITEMS.push(it); parts[part].push(it); return it;
+  }
+  var OL = ["Equilátero", "Isósceles", "Escaleno"], OA = ["Acutángulo", "Rectángulo", "Obtusángulo"];
+  function porLados(a) { return a[0] === a[1] && a[1] === a[2] ? "Equilátero" : (a[0] === a[1] || a[1] === a[2] || a[0] === a[2] ? "Isósceles" : "Escaleno"); }
+  function porAngulos(a) { var m = Math.max.apply(0, a); return m === 90 ? "Rectángulo" : (m > 90 ? "Obtusángulo" : "Acutángulo"); }
+  var whyL = { "Equilátero": "Tiene sus tres lados iguales (las tres rayitas).", "Isósceles": "Tiene dos lados iguales (dos rayitas iguales).", "Escaleno": "Tiene sus tres lados diferentes (no tiene rayitas)." };
+  var whyA = { "Acutángulo": "Sus tres ángulos son menores de 90°.", "Rectángulo": "Tiene un ángulo igual a 90° (la esquinita cuadrada).", "Obtusángulo": "Tiene un ángulo mayor de 90°." };
+
+  [[70, 70, 40], [60, 60, 60], [80, 30, 70], [50, 50, 80]].forEach(function (a) {
+    var it = mkItem("e1", tri(a[0], a[1], a[2], { ticks: true }), "Por sus lados es:");
+    it.ans = porLados(a); choice(it.r, OL, it);
+    it.check = function () { return it.val === it.ans; };
+    it.okTxt = "¡Muy bien! " + whyL[it.ans]; it.badTxt = function () { return it.val ? "Todavía no. Cuenta las rayitas: marcan los lados iguales." : "Falta elegir una respuesta."; };
+  });
+  [[70, 50, 60], [90, 30, 60], [20, 40, 120], [45, 90, 45]].forEach(function (a) {
+    var it = mkItem("e2", tri(a[0], a[1], a[2], { labels: true }), "Por sus ángulos es:");
+    it.ans = porAngulos(a); choice(it.r, OA, it);
+    it.check = function () { return it.val === it.ans; };
+    it.okTxt = "¡Muy bien! " + whyA[it.ans]; it.badTxt = function () { return it.val ? "Todavía no. Busca el ángulo más grande: ¿es menor, igual o mayor que 90°?" : "Falta elegir una respuesta."; };
+  });
+  [[60, 70, 50, 2], [35, 90, 55, 0], [25, 35, 120, 2], [45, 45, 90, 2]].forEach(function (a) {
+    var hide = a[3], vis = [0, 1, 2].filter(function (i) { return i !== hide; }).map(function (i) { return a[i]; });
+    var it = mkItem("e3", tri(a[0], a[1], a[2], { labels: true, hide: hide }), "¿Cuánto mide el ángulo «?»");
+    it.ans = a[hide];
+    var lab = el("div", "fila"); var inp = el("input", "num"); inp.type = "number"; inp.inputMode = "numeric"; inp.min = 1; inp.max = 179; inp.setAttribute("aria-label", "Ángulo que falta");
+    inp.oninput = function () { clearMark(it); }; lab.appendChild(inp); lab.appendChild(el("span", null, "°")); it.r.appendChild(lab); it.inp = inp;
+    it.check = function () { return parseInt(inp.value, 10) === it.ans; };
+    it.okTxt = "¡Correcto! 180° − " + vis[0] + "° − " + vis[1] + "° = " + it.ans + "°.";
+    it.badTxt = function () { return inp.value === "" ? "Falta escribir el número." : "Todavía no. Suma " + vis[0] + "° + " + vis[1] + "° y réstalo de 180°."; };
+  });
+  [["Los tres ángulos internos de un triángulo suman 180°.", "V", "Sus tres ángulos internos suman 180°."],
+   ["Un triángulo equilátero tiene dos lados iguales y uno diferente.", "F", "El equilátero tiene sus tres lados iguales. El de dos lados iguales es el isósceles."],
+   ["Un triángulo rectángulo tiene un ángulo igual a 90°.", "V", "El rectángulo tiene un ángulo igual a 90°."],
+   ["Un triángulo obtusángulo tiene sus tres ángulos menores de 90°.", "F", "El obtusángulo tiene un ángulo mayor de 90°. El de tres ángulos menores de 90° es el acutángulo."],
+   ["En un triángulo isósceles, dos ángulos son iguales.", "V", "El isósceles tiene dos lados iguales y dos ángulos iguales."],
+   ["Un triángulo puede ser isósceles y también rectángulo.", "V", "Un triángulo tiene un nombre por sus lados y otro por sus ángulos. Puede ser las dos cosas."]
+  ].forEach(function (f) {
+    var it = mkItem("e4", null, null); var p = el("p", "pq", f[0]); it.r.parentNode.insertBefore(p, it.r); it.r.style.flex = "0 0 auto";
+    it.ans = f[1]; choice(it.r, ["V", "F"], it);
+    it.check = function () { return it.val === it.ans; };
+    it.okTxt = "¡Bien! " + f[2]; it.badTxt = function () { return it.val ? "Todavía no. Vuelve a leer el resumen." : "Falta elegir V o F."; };
+  });
+  [[60, 60, 60], [45, 45, 90], [20, 40, 120]].forEach(function (a) {
+    var L = porLados(a), A = porAngulos(a);
+    [["Por sus lados:", OL, L, "l"], ["Por sus ángulos:", OA, A, "a"]].forEach(function (cfg, j) {
+      var it;
+      if (j === 0) { it = mkItem("e5", tri(a[0], a[1], a[2], { ticks: true, labels: true }), null); window._last = it; }
+      else { it = mkItem("e5", null, null); it.box.style.marginTop = "-6px"; }
+      it.r.appendChild(el("div", "lbl", cfg[0])); it.ans = cfg[2]; choice(it.r, cfg[1], it);
+      it.check = function () { return it.val === it.ans; };
+      it.okTxt = "¡Muy bien! " + (j === 0 ? whyL : whyA)[it.ans];
+      it.badTxt = function () { return it.val ? (j === 0 ? "Revisa las rayitas de los lados." : "Revisa el ángulo más grande.") : "Falta elegir una respuesta."; };
+    });
+  });
+
+  /* Revisar */
+  var NAMES = { e1: "Lados", e2: "Ángulos", e3: "Ángulo que falta", e4: "V o F", e5: "Doble" };
+  function revisar() {
+    var tot = 0, txt = [];
+    Object.keys(parts).forEach(function (k) { var g = 0;
+      parts[k].forEach(function (it) { var ok = it.check(); if (ok) g++; it.box.classList.remove("ok", "bad"); it.box.classList.add(ok ? "ok" : "bad"); it.fb.textContent = ok ? it.okTxt : it.badTxt(); });
+      tot += g; txt.push(NAMES[k] + ": " + g + "/" + parts[k].length); });
+    document.getElementById("totNum").textContent = tot + " / " + ITEMS.length;
+    document.getElementById("totParts").textContent = txt.join(" · ");
+    var res = document.getElementById("resultado"); res.classList.add("visible");
+    document.getElementById("resNum").textContent = tot + " / " + ITEMS.length;
+    document.getElementById("resMsg").textContent = tot === ITEMS.length ? "¡Perfecto! Todo está bien. Toma la captura." : "Las rojas se pueden corregir: cambia tu respuesta y pulsa Revisar otra vez.";
+    var d = new Date(); document.getElementById("resFecha").textContent = "Amelia · " + d.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" });
+    var first = document.querySelector("#tri .item.bad"); if (first && tot < ITEMS.length) first.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  function reiniciar() {
+    ITEMS.forEach(function (it) { it.val = null; clearMark(it); it.fb.textContent = ""; if (it.inp) it.inp.value = ""; it.box.querySelectorAll(".opt").forEach(function (x) { x.classList.remove("sel"); }); });
+    document.getElementById("totNum").textContent = "– / " + ITEMS.length;
+    document.getElementById("totParts").textContent = "Lados: – · Ángulos: – · Ángulo que falta: – · V o F: – · Doble: –";
+    document.getElementById("resultado").classList.remove("visible"); window.scrollTo({ top: document.getElementById("e1").offsetTop - 10, behavior: "smooth" });
+  }
+  document.getElementById("revisar").onclick = revisar;
+  document.getElementById("reiniciar").onclick = reiniciar;
+
+  /* Guía: foto o recuadro neutro; visor con zoom */
+  var fig = document.getElementById("guiaFig"), img = document.getElementById("guiaImg"), visor = document.getElementById("visor"), vimg = document.getElementById("visorImg");
+  function sinFoto() { fig.classList.add("sin-foto"); fig.removeAttribute("role"); fig.removeAttribute("tabindex"); }
+  img.onerror = sinFoto; if (img.complete && img.naturalWidth === 0) sinFoto();
+  function abrir() { if (fig.classList.contains("sin-foto")) return; vimg.src = img.src; visor.classList.add("abierto"); visor.classList.remove("zoom"); visor.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }
+  function cerrar() { visor.classList.remove("abierto"); visor.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
+  function zoom() { visor.classList.toggle("zoom"); document.getElementById("visorZoom").textContent = visor.classList.contains("zoom") ? "Alejar" : "Acercar"; }
+  fig.onclick = abrir; fig.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } };
+  document.getElementById("visorCerrar").onclick = cerrar; document.getElementById("visorZoom").onclick = zoom; vimg.onclick = zoom;
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrar(); });
+})();
+</script>
+</body>
+</html>

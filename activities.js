@@ -42,7 +42,9 @@ window.ESCUELA_ACTIVITIES = [
     color: "#9b1c32",
     tint: "#fff6df",
     shadow: "#c8922a",
-    activities: [],
+    activities: [
+      { title: "Los Triángulos", href: "matematicas/triangulos.html", detail: "Por sus lados y sus ángulos, el ángulo que falta y guía de estudio" },
+    ],
   },
   {
     id: "ingles",
