@@ -10,7 +10,7 @@
 // Science y Social Studies son las clases en inglés (van justo después).
 // Las páginas de Science siguen en ciencias/ para no cambiar las direcciones.
 // Colores de cada clase: esmeralda, cerceta, escarlata y oro, azul y bronce,
-// amarillo y negro, noche con oro, y arcilla.
+// amarillo y negro, noche con oro, y arcilla. Français usa azul de bandera.
 //
 // Apps para descargar: una línea en ESCUELA_APPS y el archivo en apps/.
 
@@ -55,6 +55,16 @@ window.ESCUELA_ACTIVITIES = [
     activities: [
       { title: "Listening: Movers", href: "ingles/listening-movers.html", detail: "5 partes con audio, Revisar y puntaje" },
       { title: "Listening (hoja oficial de Liveworksheets)", href: "https://www.liveworksheets.com/worksheet/en/esl-listening/1933370", detail: "La misma práctica en Liveworksheets. Se abre en otra pestaña" },
+    ],
+  },
+  {
+    id: "frances",
+    name: "Français",
+    color: "#0055a4",
+    tint: "#e8f1fa",
+    shadow: "#003a70",
+    activities: [
+      { title: "Les activités pour chaque saison", href: "frances/saisons-fiche.html", detail: "Ficha del 25/11: estaciones, actividades y verbos reflexivos, con Revisar" },
     ],
   },
   {

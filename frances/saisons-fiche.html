@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241848">
+  <title>Les activités pour chaque saison — Prácticas Amelita</title>
+  <link rel="icon" href="../icons/favicon-32.png" type="image/png" sizes="32x32">
+  <style>
+    :root {
+      --ink: #2a2118;
+      --muted: #6a5340;
+      --paper: #f3e6c4;
+      --card: #fff8ea;
+      --night: #241848;
+      --gold: #e2b340;
+      --cream: #fff8e8;
+      --ok: #1f7a45;
+      --ok-bg: #effaf2;
+      --ok-bd: #29a45c;
+      --bad: #a33030;
+      --bad-bg: #fff3f3;
+      --bad-bd: #df5555;
+      --blue: #0055a4;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 19px;
+      line-height: 1.45;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(90, 58, 20, 0.07) 0.7px, transparent 0.8px);
+      background-size: 8px 8px;
+    }
+    .portal-volver {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 20px 0;
+      font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, "Liberation Serif", "Times New Roman", serif;
+    }
+    .portal-volver a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 14px 6px 10px;
+      color: #3a2712;
+      background: #f6e6c2;
+      border: 2px solid #e2b340;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 17px;
+      box-shadow: 2px 2px 0 #e2b340;
+    }
+    .portal-volver a:focus-visible { outline: 3px solid #241848; outline-offset: 3px; }
+    .wrap { width: min(860px, calc(100% - 32px)); margin: 0 auto; padding: 8px 0 56px; }
+    header.cab {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      color: var(--cream);
+      background: linear-gradient(180deg, #3a2a6e 0%, #241848 72%, #1a1338 100%);
+      border: 3px solid var(--gold);
+      border-radius: 28px;
+      box-shadow: 6px 6px 0 #1a1338;
+      padding: 28px 24px 26px;
+      margin: 12px 0 18px;
+    }
+    header.cab h1 {
+      margin: 0;
+      font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, "Liberation Serif", serif;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--cream);
+      text-shadow: 0 2px 0 rgba(10, 6, 24, 0.5);
+    }
+    header.cab p { margin: 10px 0 0; color: #f3e6c8; font-size: 1.1rem; }
+    .barra {
+      position: sticky;
+      top: 0;
+      z-index: 8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      background: #fff8ea;
+      border: 3px solid var(--night);
+      border-radius: 18px;
+      padding: 12px;
+      margin: 0 0 20px;
+      box-shadow: 4px 4px 0 #1a1338;
+    }
+    .barra .puntaje { font-weight: 700; font-size: 1.15rem; color: var(--night); flex: 1 1 140px; text-align: center; }
+    .btn {
+      font: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 18px;
+      min-height: 50px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn.principal { background: var(--night); color: var(--cream); border-color: var(--gold); box-shadow: 3px 3px 0 #c8922a; }
+    .btn.principal:hover, .btn.principal:active { background: #3a2a6e; }
+    .btn.ok { background: #2e7d4f; color: #fff; }
+    .btn.ok:hover, .btn.ok:active { background: #256843; }
+    .btn.sec { background: #efe5d8; color: var(--ink); font-weight: 600; }
+    .btn:focus-visible { outline: 3px solid var(--night); outline-offset: 3px; }
+    .aviso {
+      background: #fff6df;
+      border: 2px solid #c8922a;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin: 0 0 20px;
+    }
+    .card {
+      background: #fff;
+      border: 3px solid var(--blue);
+      border-radius: 22px;
+      padding: 20px;
+      margin: 0 0 22px;
+      box-shadow: 5px 5px 0 #153a6b;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      color: var(--blue);
+      font-family: Palatino, "Palatino Linotype", Georgia, "Liberation Serif", serif;
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card h2 .n {
+      display: inline-flex;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-size: 18px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .instr { color: var(--muted); margin: 0 0 14px; font-size: 17px; }
+    .ficha {
+      margin: 0 0 16px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #d8c6b0;
+      background: #fffaf2;
+    }
+    .ficha img { display: block; width: 100%; height: auto; }
+    .item {
+      border: 2px solid #ecdcc8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 0 0 12px;
+      background: #fffdf9;
+    }
+    .item.ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+    .item.bad { border-color: var(--bad-bd); background: var(--bad-bg); }
+    .item.nota { border-color: #c8922a; background: #fff8e0; }
+    .item label, .enunciado { display: block; font-weight: 700; margin: 0 0 8px; }
+    .enunciado { font-weight: 600; }
+    .pista { display: block; font-weight: 500; color: var(--muted); font-size: 16px; margin: 0 0 8px; }
+    input[type="text"], textarea {
+      font: inherit;
+      font-size: 20px;
+      width: 100%;
+      max-width: 520px;
+      padding: 10px 12px;
+      border: 2px solid #d8c6b0;
+      border-radius: 12px;
+      color: var(--ink);
+      background: #fff;
+    }
+    textarea { min-height: 64px; max-width: 100%; resize: vertical; }
+    .item.ok input, .item.ok textarea { border-color: var(--ok-bd); background: #d9f3e1; }
+    .item.bad input, .item.bad textarea { border-color: var(--bad-bd); background: #ffe0e0; }
+    .fila-inputs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .fila-inputs input { max-width: 280px; }
+    .fb { display: none; margin: 8px 0 0; font-size: 16px; }
+    .item.ok .fb, .item.bad .fb, .item.nota .fb { display: block; }
+    .item.ok .fb { color: var(--ok); }
+    .item.bad .fb { color: var(--bad); }
+    .item.nota .fb { color: #6a4a10; }
+    .acciones-sec { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .col-tag {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e8f1fa;
+      color: var(--blue);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .final {
+      text-align: center;
+      padding: 8px 0 0;
+    }
+    .final .acciones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    @media (max-width: 560px) {
+      body { font-size: 18px; }
+      .wrap { width: min(860px, calc(100% - 20px)); }
+      .card { padding: 14px; }
+      input[type="text"], textarea { font-size: 18px; }
+      .barra { position: static; }
+    }
+  </style>
+</head>
+<body>
+<nav class="portal-volver" aria-label="Inicio"><a href="../index.html">← Volver al inicio</a></nav>
+<div class="wrap">
+  <header class="cab">
+    <h1>Les activités pour chaque saison</h1>
+    <p>Ficha de francés de 5.º. Escribe las respuestas y pulsa Revisar en cada parte.</p>
+  </header>
+
+  <div class="barra">
+    <button type="button" class="btn principal" id="btnTodo" title="Rellena todas las casillas con la respuesta correcta">Mostrar todas las respuestas</button>
+    <button type="button" class="btn sec" id="btnBorrar">Borrar todo</button>
+    <div class="puntaje" id="puntaje">Puntaje: –</div>
+  </div>
+
+  <p class="aviso">Si te falta un acento, igual cuenta como bien, pero te mostramos la escritura correcta.</p>
+
+  <p class="col-tag">Columna izquierda de la ficha</p>
+
+  <section class="card" id="sec-i1">
+    <h2><span class="n">1</span>Écris les mots</h2>
+    <p class="instr">Mira cada dibujo y escribe la palabra en francés. Las letras ya puestas en la cuadrícula te ayudan.</p>
+    <figure class="ficha"><img src="img/sec-izq-1-mots.jpg" alt="Crucigrama Écris les mots, con ocho dibujos de pistas"></figure>
+    <div id="q-i1"></div>
+    <div class="acciones-sec"><button type="button" class="btn ok" data-sec="i1">Revisar esta parte</button></div>
+  </section>
+
+  <section class="card" id="sec-i2">
+    <h2><span class="n">2</span>Regarde et complète</h2>
+    <p class="instr">Ordena las letras mezcladas y escribe el verbo en infinitivo.</p>
+    <figure class="ficha"><img src="img/sec-izq-2-anagrammes.jpg" alt="Anagramas: lueiillrc y ssremaar"></figure>
+    <div id="q-i2"></div>
+    <div class="acciones-sec"><button type="button" class="btn ok" data-sec="i2">Revisar esta parte</button></div>
+  </section>
+
+  <section class="card" id="sec-i3">
+    <h2><span class="n">3</span>Complète les phrases</h2>
+    <p class="instr">Usa cada recuadro de color una sola vez. Fíjate si el sujeto es <i>je</i>, <i>tu</i>, <i>il</i> (el perro) u <i>on</i>: eso decide entre <i>peux</i> y <i>peut</i>.</p>
+    <figure class="ficha"><img src="img/sec-izq-3-dialogue.jpg" alt="Diálogo sobre la estación favorita, con cinco frases para completar"></figure>
+    <div id="q-i3"></div>
+    <div class="acciones-sec"><button type="button" class="btn ok" data-sec="i3">Revisar esta parte</button></div>
+  </section>
+
+  <p class="col-tag">Columna derecha de la ficha</p>
+
+  <section class="card" id="sec-d1">
+    <h2><span class="n">1</span>Complète les phrases avec les mots suivants</h2>
+    <p class="instr">Elige el recuadro que encaja con cada frase: el bosque, los árboles, los peces, la puerta de la cabaña o el caballo.</p>
+    <figure class="ficha"><img src="img/sec-der-1-mots.jpg" alt="Frases para completar con faire du cheval, pêcher, se promener, faire une cabane y grimper"></figure>
+    <div id="q-d1"></div>
+    <div class="acciones-sec"><button type="button" class="btn ok" data-sec="d1">Revisar esta parte</button></div>
+  </section>
+
+  <section class="card" id="sec-d2">
+    <h2><span class="n">2</span>Lis et réponds — Les matins de Juliette</h2>
+    <p class="instr">El texto está en <i>je</i>. Escríbelo en tercera persona: <i>elle</i>. Por ejemplo: «À 10 heures, elle se réveille».</p>
+    <figure class="ficha"><img src="img/sec-der-2-juliette.jpg" alt="Horario de la mañana de Juliette en vacaciones, para pasar a la tercera persona"></figure>
+    <div id="q-d2"></div>
+    <div class="acciones-sec"><button type="button" class="btn ok" data-sec="d2">Revisar esta parte</button></div>
+  </section>
+
+  <section class="card" id="sec-d3">
+    <h2><span class="n">3</span>Le dialogue entre Pablo et son frère</h2>
+    <p class="instr">Conjuga el verbo reflexivo que está entre paréntesis. En la frase c, las dos líneas son un solo verbo.</p>
+    <figure class="ficha"><img src="img/sec-der-3-pablo.jpg" alt="Diálogo de Pablo y Dario para conjugar verbos reflexivos"></figure>
+    <div id="q-d3"></div>
+    <div class="acciones-sec"><button type="button" class="btn ok" data-sec="d3">Revisar esta parte</button></div>
+  </section>
+
+  <section class="card final">
+    <div class="acciones">
+      <button type="button" class="btn principal" id="btnTodo2">Mostrar todas las respuestas</button>
+      <button type="button" class="btn sec" id="btnBorrar2">Borrar todo</button>
+    </div>
+    <p class="puntaje" id="puntaje2" style="margin:16px 0 0"></p>
+  </section>
+</div>
+<script>
+(function () {
+  function norm(s) {
+    s = String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+    s = s.replace(/[’‘`]/g, "'");
+    s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    s = s.replace(/[.!,;:¿?]/g, "");
+    return s.trim();
+  }
+  function hasMissingAccent(user, official) {
+    if (!official) return false;
+    if (norm(user) !== norm(official)) return false;
+    var u = String(user || "").trim();
+    var o = official;
+    if (u.normalize("NFC") === o.normalize("NFC")) return false;
+    return o.normalize("NFD") !== o.normalize("NFC") && u.normalize("NFD") === u.normalize("NFC") ||
+           norm(u) === norm(o) && u !== o;
+  }
+  function el(t, c, x) {
+    var e = document.createElement(t);
+    if (c) e.className = c;
+    if (x != null) e.textContent = x;
+    return e;
+  }
+
+  /* accepted: array of unaccented ok forms (already we compare via norm). official: display form. */
+  var ITEMS = [];
+
+  function addItem(sec, conf) {
+    var it = { sec: sec, official: conf.official || "", accepted: conf.accepted || [], pattern: conf.pattern || null, whyOk: conf.whyOk || "", whyBad: conf.whyBad || "", whyAccent: conf.whyAccent || "", fill: conf.fill, skipFill: !!conf.skipFill, swapOk: !!conf.swapOk, two: !!conf.two, official2: conf.official2 || "", accepted2: conf.accepted2 || [], whyOk2: conf.whyOk2 || "", whyBad2: conf.whyBad2 || "", whyAccent2: conf.whyAccent2 || "" };
+    var box = el("div", "item");
+    if (conf.label) {
+      var lab = el("label");
+      lab.appendChild(el("span", null, conf.label));
+      if (conf.hint) lab.appendChild(el("span", "pista", conf.hint));
+      it.inp = document.createElement("input");
+      it.inp.type = "text";
+      it.inp.autocomplete = "off";
+      it.inp.spellcheck = false;
+      it.inp.setAttribute("aria-label", conf.label);
+      it.inp.addEventListener("input", function () { clearMark(it); });
+      lab.setAttribute("for", "");
+      box.appendChild(lab);
+      box.appendChild(it.inp);
+    } else if (conf.two) {
+      box.appendChild(el("div", "enunciado", conf.prompt));
+      if (conf.hint) box.appendChild(el("span", "pista", conf.hint));
+      var fila = el("div", "fila-inputs");
+      it.inp = document.createElement("input");
+      it.inp.type = "text"; it.inp.autocomplete = "off"; it.inp.spellcheck = false;
+      it.inp.setAttribute("aria-label", conf.aria1 || "Primera respuesta");
+      it.inp2 = document.createElement("input");
+      it.inp2.type = "text"; it.inp2.autocomplete = "off"; it.inp2.spellcheck = false;
+      it.inp2.setAttribute("aria-label", conf.aria2 || "Segunda respuesta");
+      it.inp.addEventListener("input", function () { clearMark(it); });
+      it.inp2.addEventListener("input", function () { clearMark(it); });
+      fila.appendChild(it.inp);
+      fila.appendChild(el("span", null, conf.sep || " / "));
+      fila.appendChild(it.inp2);
+      box.appendChild(fila);
+    } else {
+      box.appendChild(el("div", "enunciado", conf.prompt));
+      if (conf.hint) box.appendChild(el("span", "pista", conf.hint));
+      it.inp = document.createElement("input");
+      it.inp.type = "text";
+      it.inp.autocomplete = "off";
+      it.inp.spellcheck = false;
+      it.inp.setAttribute("aria-label", conf.prompt);
+      it.inp.addEventListener("input", function () { clearMark(it); });
+      box.appendChild(it.inp);
+    }
+    it.fb = el("div", "fb");
+    box.appendChild(it.fb);
+    it.box = box;
+    document.getElementById("q-" + sec).appendChild(box);
+    ITEMS.push(it);
+    return it;
+  }
+
+  function clearMark(it) {
+    it.box.classList.remove("ok", "bad", "nota");
+    it.fb.textContent = "";
+  }
+
+  function matchOne(value, accepted) {
+    var n = norm(value);
+    if (!n) return "empty";
+    for (var i = 0; i < accepted.length; i++) {
+      if (norm(accepted[i]) === n) return "ok";
+    }
+    return "no";
+  }
+
+  function fitsPattern(value, pattern) {
+    var n = norm(value).replace(/ /g, "");
+    if (n.length !== pattern.length) return false;
+    for (var i = 0; i < pattern.length; i++) {
+      if (pattern[i] !== "_" && pattern[i].toLowerCase() !== n[i]) return false;
+    }
+    return true;
+  }
+
+  function reviewOne(it, opts) {
+    opts = opts || {};
+    clearMark(it);
+    if (it.pattern && it.accepted.length === 0) {
+      var v = it.inp.value;
+      if (!String(v).trim()) {
+        it.box.classList.add("nota");
+        it.fb.textContent = it.whyBad;
+        return "skip";
+      }
+      if (fitsPattern(v, it.pattern)) {
+        it.box.classList.add("ok");
+        it.fb.textContent = "Las letras encajan con la cuadrícula. " + it.whyOk;
+        return true;
+      }
+      it.box.classList.add("bad");
+      it.fb.textContent = it.whyBad;
+      return false;
+    }
+    if (it.two) {
+      var a1 = matchOne(it.inp.value, it.accepted);
+      var a2 = matchOne(it.inp2.value, it.accepted2);
+      var swap = false;
+      if (it.swapOk && (a1 === "no" || a2 === "no")) {
+        var s1 = matchOne(it.inp.value, it.accepted2);
+        var s2 = matchOne(it.inp2.value, it.accepted);
+        if (s1 === "ok" && s2 === "ok") { a1 = "ok"; a2 = "ok"; swap = true; }
+      }
+      if (a1 === "empty" || a2 === "empty") {
+        it.box.classList.add("bad");
+        it.fb.textContent = "Falta completar las dos casillas.";
+        return false;
+      }
+      if (a1 === "ok" && a2 === "ok") {
+        it.box.classList.add("ok");
+        var accNote = "";
+        if (hasMissingAccent(it.inp.value, swap ? it.official2 : it.official) || hasMissingAccent(it.inp2.value, swap ? it.official : it.official2)) {
+          accNote = " Se escribe así, con acento si hace falta: " + it.official + " / " + it.official2 + ".";
+        }
+        it.fb.textContent = (swap ? it.whyOk + " (El orden de las dos frases puede ir al revés.)" : it.whyOk) + accNote;
+        return true;
+      }
+      it.box.classList.add("bad");
+      it.fb.textContent = it.whyBad;
+      return false;
+    }
+    var r = matchOne(it.inp.value, it.accepted);
+    if (r === "empty") {
+      it.box.classList.add("bad");
+      it.fb.textContent = "Falta escribir la respuesta.";
+      return false;
+    }
+    if (r === "ok") {
+      it.box.classList.add("ok");
+      var msg = it.whyOk;
+      if (hasMissingAccent(it.inp.value, it.official)) {
+        msg += " " + (it.whyAccent || ("Se escribe así: " + it.official + "."));
+      }
+      it.fb.textContent = msg;
+      return true;
+    }
+    it.box.classList.add("bad");
+    it.fb.textContent = it.whyBad + " La respuesta es: " + it.official + ".";
+    return false;
+  }
+
+  /* ---- items ---- */
+  addItem("i1", { label: "1.", hint: "5 letras. Dibujo: la familia en la nieve. La segunda letra es I.", official: "hiver", accepted: ["hiver"], whyOk: "Bien. El dibujo es el invierno: hiver.", whyBad: "Mira el dibujo de la nieve. Es la estación: hiver (5 letras, la segunda es I).", whyAccent: "" });
+  addItem("i1", { label: "2.", hint: "9 letras. Dibujo: dos niños en un prado con flores. La séptima letra es M.", official: "printemps", accepted: ["printemps"], whyOk: "Bien. Hay flores y sol suave: es la primavera, printemps.", whyBad: "Mira las flores del dibujo: es la primavera. Se escribe printemps (9 letras, la séptima es M)." });
+  addItem("i1", { label: "3.", hint: "3 letras. Dibujo: un niño junto al lago, en verano. La letra del medio es T.", official: "été", accepted: ["ete", "été"], whyOk: "Bien. El dibujo es el verano: été.", whyBad: "Mira el dibujo de verano. La palabra es été (E T E).", whyAccent: "Se escribe été, con acento en la primera e y en la última." });
+  addItem("i1", { label: "4.", hint: "7 letras. Dibujo: la familia bajo la lluvia, con hojas secas. Termina en E.", official: "automne", accepted: ["automne"], whyOk: "Bien. Lluvia y hojas caídas: es el otoño, automne.", whyBad: "Mira las hojas secas y la lluvia: es el otoño. Se escribe automne (7 letras, termina en E; la M no se pronuncia)." });
+  addItem("i1", { label: "5.", hint: "8 letras. Dibujo: una mano con hojas de otoño. Empieza con F.", official: "feuilles", accepted: ["feuilles"], whyOk: "Bien. Son las hojas: feuilles. Comparte la F con fleurs.", whyBad: "El dibujo son hojas de otoño: feuilles (8 letras, empieza con F)." });
+  addItem("i1", { label: "6.", hint: "6 letras. Dibujo: una mano con una flor. Empieza con F.", official: "fleurs", accepted: ["fleurs"], whyOk: "Bien. Son las flores: fleurs.", whyBad: "El dibujo es una flor: fleurs (6 letras, empieza con F)." });
+  addItem("i1", { label: "7.", hint: "8 letras. Dibujo: un muñeco de nieve. Empieza con B.", official: "bonhomme", accepted: ["bonhomme"], whyOk: "Bien. Es un muñeco de nieve: bonhomme (de neige). La cuarta letra, H, empieza hiver.", whyBad: "El dibujo es un muñeco de nieve: bonhomme (8 letras, empieza con B)." });
+  addItem("i1", { label: "8.", hint: "5 letras. Dibujo: la playa y un balón. La cuarta letra es G.", official: "plage", accepted: ["plage"], whyOk: "Bien. Es la playa: plage. Termina en la E de bonhomme.", whyBad: "El dibujo es la playa: plage (5 letras, la cuarta es G)." });
+
+  addItem("i2", { prompt: "a. lueiillrc → Au printemps, on peut ………… des fleurs.", official: "cueillir", accepted: ["cueillir"], whyOk: "Bien. Las letras de lueiillrc forman cueillir (recoger, cortar flores).", whyBad: "Reordena las letras l-u-e-i-i-l-l-r-c. El verbo es cueillir." });
+  addItem("i2", { prompt: "b. ssremaar → En automne, on peut ………… des feuilles.", official: "ramasser", accepted: ["ramasser"], whyOk: "Bien. Las letras de ssremaar forman ramasser (juntar, recoger las hojas).", whyBad: "Reordena las letras s-s-r-e-m-a-a-r. El verbo es ramasser." });
+
+  addItem("i3", { two: true, swapOk: true, prompt: "En été, je ………… et je ………… .", hint: "Las dos frases son de verano y van con je (por eso usas peux, no peut).", aria1: "En été, je…", aria2: "et je…", sep: " et je ", official: "peux aller à la plage", official2: "peux nager dans la mer", accepted: ["peux aller a la plage", "je peux aller a la plage"], accepted2: ["peux nager dans la mer", "je peux nager dans la mer"], whyOk: "Bien. En verano se va a la playa y se nada. Con je se dice peux.", whyBad: "Con je se usa peux (no peut). Las dos frases de verano son: peux aller à la plage y peux nager dans la mer. Pueden ir en cualquier orden." });
+  addItem("i3", { prompt: "Au printemps, tu ………… .", official: "peux cueillir des fleurs", accepted: ["peux cueillir des fleurs", "tu peux cueillir des fleurs"], whyOk: "Bien. En primavera se recogen flores. Con tu también se dice peux.", whyBad: "Con tu se usa peux. El recuadro que falta es: peux cueillir des fleurs.", whyAccent: "Se escribe cueillir y à no va aquí; fleurs no lleva acento." });
+  addItem("i3", { prompt: "Oui, et mon chien ………… .", official: "peut courir dans le jardin", accepted: ["peut courir dans le jardin", "il peut courir dans le jardin"], whyOk: "Bien. El perro es il, y con il se dice peut (no peux). Él puede correr en el jardín.", whyBad: "Mon chien es il, por eso se usa peut (no peux). La frase es: peut courir dans le jardin." });
+  addItem("i3", { prompt: "En hiver, on ………… et c’est rigolo !", official: "peut jouer avec la neige", accepted: ["peut jouer avec la neige", "on peut jouer avec la neige"], whyOk: "Bien. En invierno se juega con la nieve. On se conjuga como il: peut.", whyBad: "On se conjuga como il: peut (no peux). La frase de invierno es: peut jouer avec la neige." });
+
+  addItem("d1", { prompt: "a. Viens ! On va ………… dans la forêt.", official: "se promener", accepted: ["se promener"], whyOk: "Bien. En el bosque se va a pasear: se promener.", whyBad: "En la forêt se va a caminar o pasear: se promener." });
+  addItem("d1", { prompt: "b. Moi, j’adore ………… dans les arbres.", official: "grimper", accepted: ["grimper"], whyOk: "Bien. En los árboles se trepa: grimper.", whyBad: "Dans les arbres se trepa: grimper." });
+  addItem("d1", { prompt: "c. Mon activité préférée, c’est ………… dans la rivière. Il y a des poissons gris et blancs.", official: "pêcher", accepted: ["pecher", "pêcher"], whyOk: "Bien. En el río hay peces, así que la actividad es pêcher (pescar).", whyBad: "Si hay poissons en la rivière, la actividad es pêcher (pescar).", whyAccent: "Se escribe pêcher, con acento en la e." });
+  addItem("d1", { prompt: "d. Tu veux ………… ? Regarde, on peut mettre la porte ici !", official: "faire une cabane", accepted: ["faire une cabane"], whyOk: "Bien. Hablan de una puerta, así que van a construir una cabaña: faire une cabane.", whyBad: "Mencionan la porte, así que van a faire une cabane (hacer una cabaña)." });
+  addItem("d1", { prompt: "e. Le cheval est mon animal préféré. L’été, j’aime ………… sur la plage.", official: "faire du cheval", accepted: ["faire du cheval"], whyOk: "Bien. Si el caballo es su animal favorito, en la playa le gusta faire du cheval (montar).", whyBad: "Hablan del cheval: la actividad es faire du cheval." });
+
+  addItem("d2", { prompt: "À 10 heures, …………", official: "elle se réveille", accepted: ["elle se reveille", "a 10 heures elle se reveille", "a 10 heures, elle se reveille"], whyOk: "Bien. Je me réveille pasa a elle se réveille.", whyBad: "Cambia je por elle: elle se réveille.", whyAccent: "Se escribe elle se réveille, con acento en la primera e de réveille." });
+  addItem("d2", { prompt: "À 10 heures 10, …………", official: "elle se lève", accepted: ["elle se leve", "a 10 heures 10 elle se leve", "a 10 heures 10, elle se leve"], whyOk: "Bien. Je me lève pasa a elle se lève.", whyBad: "Cambia je por elle: elle se lève.", whyAccent: "Se escribe elle se lève, con acento en la è." });
+  addItem("d2", { prompt: "À 10 heures 15, …………", official: "elle se lave", accepted: ["elle se lave", "a 10 heures 15 elle se lave", "a 10 heures 15, elle se lave"], whyOk: "Bien. Je me lave pasa a elle se lave.", whyBad: "Cambia je por elle: elle se lave." });
+  addItem("d2", { prompt: "À 10 heures 30, …………", official: "elle s’habille", accepted: ["elle s'habille", "elle se habille", "a 10 heures 30 elle s'habille", "a 10 heures 30, elle s'habille"], whyOk: "Bien. Je m’habille pasa a elle s’habille (con apóstrofo).", whyBad: "Cambia je por elle: elle s’habille." });
+  addItem("d2", { prompt: "À 10 heures 45, …………", official: "elle se brosse les dents", accepted: ["elle se brosse les dents", "a 10 heures 45 elle se brosse les dents", "a 10 heures 45, elle se brosse les dents"], whyOk: "Bien. Je me brosse les dents pasa a elle se brosse les dents.", whyBad: "Cambia je por elle: elle se brosse les dents." });
+  addItem("d2", { prompt: "À 11 heures, …………", official: "elle se promène", accepted: ["elle se promene", "a 11 heures elle se promene", "a 11 heures, elle se promene"], whyOk: "Bien. Je me promène pasa a elle se promène.", whyBad: "Cambia je por elle: elle se promène.", whyAccent: "Se escribe elle se promène, con acento en la è." });
+
+  addItem("d3", { two: true, prompt: "a. Tu ………… (s’amuser) ou tu ………… (s’habiller) ?", aria1: "tu (s'amuser)", aria2: "tu (s'habiller)", sep: " ou tu ", official: "t’amuses", official2: "t’habilles", accepted: ["t'amuses", "tu t'amuses", "te amuses"], accepted2: ["t'habilles", "tu t'habilles", "te habilles"], whyOk: "Bien. Con tu, los reflexivos se eliden: t’amuses y t’habilles (esta última con dos l).", whyBad: "Con tu se dice t’amuses (de s’amuser) y t’habilles (de s’habiller, con dos l). No se dice tu amuses ni tu habilles." });
+  addItem("d3", { prompt: "b. Non, je ………… (se laver).", official: "me lave", accepted: ["me lave", "je me lave"], whyOk: "Bien. Con je, se laver se convierte en je me lave.", whyBad: "Con je se dice me lave: je me lave." });
+  addItem("d3", { prompt: "c. Il ………… (se laver). On doit aller à l’école !", hint: "Las dos líneas de la ficha son este mismo verbo.", official: "se lave", accepted: ["se lave", "il se lave"], whyOk: "Bien. Con il (Dario), se laver se convierte en il se lave.", whyBad: "Con il se dice se lave: il se lave. Las dos líneas son una sola respuesta." });
+  addItem("d3", { prompt: "d. Je ………… (se brosser les dents) et je sors !", official: "me brosse les dents", accepted: ["me brosse les dents", "je me brosse les dents"], whyOk: "Bien. Con je se dice je me brosse les dents.", whyBad: "Con je se dice me brosse les dents." });
+
+  function reviewSec(sec) {
+    var n = 0, ok = 0, skip = 0;
+    ITEMS.forEach(function (it) {
+      if (it.sec !== sec) return;
+      n++;
+      var r = reviewOne(it);
+      if (r === "skip") skip++;
+      else if (r) ok++;
+    });
+    updateScore();
+  }
+
+  function gradedItems() {
+    return ITEMS.filter(function (it) { return !(it.pattern && it.accepted.length === 0 && !String(it.inp.value).trim()); });
+  }
+
+  function updateScore() {
+    var total = ITEMS.filter(function (it) { return !it.skipFill; }).length;
+    var ok = 0, done = 0;
+    ITEMS.forEach(function (it) {
+      if (it.skipFill && !String(it.inp.value).trim()) return;
+      if (it.box.classList.contains("ok")) { ok++; done++; }
+      else if (it.box.classList.contains("bad") || it.box.classList.contains("nota")) done++;
+    });
+    var txt = done ? ("Puntaje: " + ok + " / " + total) : ("Puntaje: – / " + total);
+    document.getElementById("puntaje").textContent = txt;
+    document.getElementById("puntaje2").textContent = done ? txt : "";
+  }
+
+  function fillAll() {
+    ITEMS.forEach(function (it) {
+      if (it.skipFill) {
+        it.inp.value = "";
+        it.box.classList.remove("ok", "bad");
+        it.box.classList.add("nota");
+        it.fb.textContent = it.whyBad;
+        return;
+      }
+      if (it.two) {
+        it.inp.value = it.official;
+        it.inp2.value = it.official2;
+      } else {
+        it.inp.value = it.official;
+      }
+      it.box.classList.remove("bad", "nota");
+      it.box.classList.add("ok");
+      it.fb.textContent = it.whyOk;
+    });
+    updateScore();
+    document.getElementById("sec-i1").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function clearAll() {
+    ITEMS.forEach(function (it) {
+      it.inp.value = "";
+      if (it.inp2) it.inp2.value = "";
+      clearMark(it);
+    });
+    updateScore();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll(".btn.ok[data-sec]").forEach(function (b) {
+    b.addEventListener("click", function () { reviewSec(b.getAttribute("data-sec")); });
+  });
+  document.getElementById("btnTodo").addEventListener("click", fillAll);
+  document.getElementById("btnTodo2").addEventListener("click", fillAll);
+  document.getElementById("btnBorrar").addEventListener("click", clearAll);
+  document.getElementById("btnBorrar2").addEventListener("click", clearAll);
+  updateScore();
+})();
+</script>
+</body>
+</html>
