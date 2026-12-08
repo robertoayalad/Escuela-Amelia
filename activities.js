@@ -98,10 +98,10 @@ window.ESCUELA_ACTIVITIES = [
 
 window.ESCUELA_APPS = [
   {
-    title: "Deletreo Francés — versión 1.3",
-    detail: "Novedad: en Dictado puedes elegir si las palabras salen en orden o en desorden.",
+    title: "Deletreo Francés — versión 1.4",
+    detail: "Novedad: en Práctica cada palabra se hace en tres formas: fácil, intermedio y difícil.",
     note: "Para la tablet Android. Se instala encima de la versión anterior.",
-    href: "apps/DeletreoFrances-1.3.apk",
-    download: "DeletreoFrances-1.3.apk",
+    href: "apps/DeletreoFrances-1.4.apk",
+    download: "DeletreoFrances-1.4.apk",
   },
 ];
