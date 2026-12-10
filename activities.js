@@ -68,6 +68,16 @@ window.ESCUELA_ACTIVITIES = [
     ],
   },
   {
+    id: "chino",
+    name: "Chino mandarín",
+    color: "#b3261e",
+    tint: "#fdecea",
+    shadow: "#7d1712",
+    activities: [
+      { title: "Escribir caracteres chinos", href: "chino/escribir-caracteres.html", detail: "他是谁？ Países: 中国, 日本, 美国, 加拿. Trazo por trazo, con Ayuda y segunda ronda" },
+    ],
+  },
+  {
     id: "lenguaje",
     name: "Lenguaje",
     color: "#2a2416",

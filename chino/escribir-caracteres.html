@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241848">
+  <title>Escribir caracteres chinos — Prácticas Amelita</title>
+  <link rel="icon" href="../icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="../actividad.css">
+  <style>
+    :root {
+      --ink: #2a2118;
+      --muted: #6a5340;
+      --paper: #f3e6c4;
+      --night: #241848;
+      --gold: #e2b340;
+      --cream: #fff8e8;
+      --red: #b3261e;
+      --ok: #1f7a45;
+      --ok-bg: #effaf2;
+      --bad: #a33030;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 20px;
+      line-height: 1.45;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(90, 58, 20, 0.07) 0.7px, transparent 0.8px);
+      background-size: 8px 8px;
+    }
+    .wrap { width: min(820px, calc(100% - 28px)); margin: 0 auto; padding: 8px 0 48px; }
+    header.cab {
+      text-align: center;
+      color: var(--cream);
+      background: linear-gradient(180deg, #c8372d 0%, #a3221b 72%, #7d1712 100%);
+      border: 3px solid var(--gold);
+      border-radius: 28px;
+      box-shadow: 6px 6px 0 #5e100c;
+      padding: 24px 20px 22px;
+      margin: 12px 0 18px;
+    }
+    header.cab h1 {
+      margin: 0;
+      font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, "Liberation Serif", serif;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      line-height: 1.1;
+    }
+    header.cab p { margin: 10px 0 0; color: #ffe9c9; font-size: 1.1rem; }
+    .card {
+      background: #fff;
+      border: 3px solid var(--night);
+      border-radius: 24px;
+      padding: 20px;
+      margin: 0 0 18px;
+      box-shadow: 5px 5px 0 #1a1338;
+    }
+    .progreso { text-align: center; font-weight: 700; color: var(--night); font-size: 1.05rem; margin: 0 0 6px; }
+    .ronda {
+      display: inline-block;
+      padding: 3px 14px;
+      border-radius: 999px;
+      background: #fff3b0;
+      border: 2px solid #c8922a;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .ronda.dos { background: #ffe0d6; border-color: var(--red); }
+    .pista-palabra { text-align: center; margin: 6px 0 4px; }
+    .pista-palabra .pinyin { font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 700; color: var(--red); line-height: 1.1; }
+    .pista-palabra .significado { font-size: clamp(1.3rem, 4vw, 1.7rem); color: var(--ink); margin-top: 4px; }
+    .posicion { text-align: center; font-size: 1.15rem; font-weight: 700; color: var(--night); margin: 10px 0 12px; }
+    .casillas { display: flex; justify-content: center; gap: 12px; margin: 0 0 12px; }
+    .casilla {
+      width: 64px; height: 64px;
+      border: 3px solid #c9b48a;
+      border-radius: 12px;
+      background: #fffaf0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px;
+      line-height: 1;
+      color: var(--ink);
+      font-family: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .casilla.actual { border-color: var(--red); box-shadow: 0 0 0 3px #f6c6bf; }
+    .casilla.hecha { border-color: var(--ok); background: var(--ok-bg); }
+    .zona {
+      position: relative;
+      width: min(420px, 100%);
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border: 4px solid var(--night);
+      border-radius: 18px;
+      background: #fffdf7;
+      touch-action: none;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .zona svg { display: block; width: 100%; height: 100%; touch-action: none; }
+    .zona .guia { position: absolute; inset: 0; pointer-events: none; }
+    #pista { z-index: 3; }
+    #pista polyline { fill: none; stroke: #e07b00; stroke-width: 46; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+    #pista circle { fill: #e07b00; }
+    #pista text { fill: #fff; font-size: 70px; font-weight: 700; text-anchor: middle; dominant-baseline: central; font-family: Arial, sans-serif; }
+    .zona .guia line { stroke: #e2b340; stroke-width: 2; stroke-dasharray: 10 8; opacity: .8; }
+    .mensaje {
+      min-height: 2.2em;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 14px 0 4px;
+    }
+    .mensaje.ok { color: var(--ok); }
+    .mensaje.mal { color: var(--bad); }
+    .mensaje.info { color: var(--night); }
+    .acciones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 10px; }
+    .btn {
+      font: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 14px 22px;
+      min-height: 58px;
+      min-width: 150px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn.ayuda { background: #fff3b0; color: var(--ink); border-color: #c8922a; box-shadow: 3px 3px 0 #c8922a; }
+    .btn.principal { background: var(--night); color: var(--cream); border-color: var(--gold); box-shadow: 3px 3px 0 #c8922a; }
+    .btn.principal:disabled { background: #b9b3c9; border-color: #d8d2e6; box-shadow: none; cursor: default; }
+    .btn:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+    .btn[hidden] { display: none; }
+    .nota { text-align: center; color: var(--muted); font-size: 1rem; margin: 12px 0 0; }
+    .final h2 { text-align: center; color: var(--night); margin: 0 0 10px; font-size: 2rem; }
+    .final h3 { margin: 16px 0 8px; color: var(--red); }
+    .lista { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .lista li {
+      border: 2px solid #d8c6b0;
+      border-radius: 14px;
+      padding: 8px 14px;
+      background: #fffaf0;
+      font-size: 1.1rem;
+    }
+    .lista li b { font-size: 1.8rem; font-family: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; margin-right: 6px; }
+    .lista.primera li { border-color: #29a45c; background: var(--ok-bg); }
+    .lista.ayuda li { border-color: #c8922a; background: #fff8e0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<nav class="portal-volver" aria-label="Inicio"><a href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><polygon points="36,4 14,36 30,36 22,60 54,26 36,28" fill="#c8922a"/></svg>← Volver al inicio</a></nav>
+<div class="wrap">
+  <header class="cab">
+    <h1>Escribir caracteres chinos</h1>
+    <p>他是谁？ · Países. Mira el pinyin y el significado, y escribe cada carácter con el dedo, trazo por trazo.</p>
+  </header>
+
+  <section class="card" id="practica">
+    <p class="progreso"><span class="ronda" id="ronda">Primera ronda</span><br><span id="contador"></span></p>
+    <div class="pista-palabra">
+      <div class="pinyin" id="pinyin"></div>
+      <div class="significado" id="significado"></div>
+    </div>
+    <p class="posicion" id="posicion"></p>
+    <div class="casillas" id="casillas" aria-hidden="true"></div>
+    <div class="zona" id="zona">
+      <svg class="guia" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="0" x2="50" y2="100"/>
+        <line x1="0" y1="50" x2="100" y2="50"/>
+        <line x1="0" y1="0" x2="100" y2="100"/>
+        <line x1="100" y1="0" x2="0" y2="100"/>
+      </svg>
+      <div id="lienzo"></div>
+      <svg class="guia" id="pista" viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid meet" aria-hidden="true" hidden></svg>
+    </div>
+    <p class="mensaje info" id="mensaje" aria-live="polite"></p>
+    <div class="acciones">
+      <button type="button" class="btn ayuda" id="btnAyuda">Ayuda</button>
+      <button type="button" class="btn principal" id="btnSiguiente" disabled>Siguiente</button>
+    </div>
+    <p class="nota">Si no recuerdas el carácter, pulsa «Ayuda»: verás cómo se escribe y luego podrás calcarlo sobre el modelo.</p>
+  </section>
+
+  <section class="card final" id="final" hidden>
+    <h2>¡Terminaste!</h2>
+    <p id="resumen" style="text-align:center"></p>
+    <h3>A la primera</h3>
+    <ul class="lista primera" id="listaPrimera"></ul>
+    <h3>Necesitaron ayuda o varios intentos</h3>
+    <ul class="lista ayuda" id="listaAyuda"></ul>
+    <div class="acciones">
+      <button type="button" class="btn principal" id="btnReiniciar">Empezar de nuevo</button>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7/dist/hanzi-writer.min.js"></script>
+<script>
+(function () {
+  /* ======================================================================
+     LISTA DE LA PRÁCTICA. Para agregar más palabras, añade una línea aquí.
+     palabra: caracteres que se escriben · pinyin · significado (en español)
+     ====================================================================== */
+  var PRACTICA = [
+    { palabra: "中国", pinyin: "Zhōngguó", significado: "China" },
+    { palabra: "日本", pinyin: "Rìběn",    significado: "Japón" },
+    { palabra: "美国", pinyin: "Měiguó",   significado: "Estados Unidos" },
+    { palabra: "加拿", pinyin: "Jiānā",    significado: "inicio de Canadá, 加拿大" }
+  ];
+  /* Errores (trazos fallados) a partir de los cuales el carácter pasa a la segunda ronda. */
+  var ERRORES_PARA_REPETIR = 3;
+
+  var DATOS = "https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/";
+
+  /* Cada carácter de cada palabra es un elemento. */
+  var TODOS = [];
+  PRACTICA.forEach(function (p, ip) {
+    var chars = Array.from(p.palabra);
+    chars.forEach(function (c, i) {
+      TODOS.push({ car: c, palabra: p, pos: i, total: chars.length, ip: ip });
+    });
+  });
+
+  var cola = [];
+  var indice = 0;
+  var ronda = 1;
+  var actual = null;      /* elemento en curso */
+  var writer = null;
+  var estado = "cargando"; /* cargando | escribiendo | ayuda | listo */
+  var errores = 0;
+  var usoAyuda = false;
+  var pendientes = [];    /* para la siguiente ronda */
+  var primera = [];       /* resumen: a la primera */
+  var conAyuda = [];      /* resumen: necesitaron ayuda */
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function cargarDatos(car, ok, mal) {
+    fetch(DATOS + encodeURIComponent(car) + ".json")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(ok)
+      .catch(mal);
+  }
+
+  function tamano() {
+    var z = $("zona");
+    return Math.max(200, Math.floor(z.clientWidth) - 8);
+  }
+
+  function mensaje(texto, tipo) {
+    var m = $("mensaje");
+    m.textContent = texto;
+    m.className = "mensaje " + (tipo || "info");
+  }
+
+  function dibujarCasillas() {
+    var cont = $("casillas");
+    cont.replaceChildren();
+    var p = actual.palabra;
+    var chars = Array.from(p.palabra);
+    chars.forEach(function (c, i) {
+      var d = document.createElement("div");
+      d.className = "casilla";
+      var hecho = resultadosPalabra[actual.ip] && resultadosPalabra[actual.ip][i];
+      if (i === actual.pos) d.classList.add("actual");
+      else if (hecho) { d.classList.add("hecha"); d.textContent = "✓"; }
+      cont.appendChild(d);
+    });
+  }
+  var resultadosPalabra = {};
+
+  function empezar() {
+    cola = TODOS.slice();
+    indice = 0;
+    ronda = 1;
+    pendientes = [];
+    primera = [];
+    conAyuda = [];
+    resultadosPalabra = {};
+    $("final").hidden = true;
+    $("practica").hidden = false;
+    mostrar();
+  }
+
+  function mostrar() {
+    actual = cola[indice];
+    errores = 0;
+    usoAyuda = false;
+    estado = "cargando";
+    var r = $("ronda");
+    r.textContent = ronda === 1 ? "Primera ronda" : "Segunda ronda";
+    r.className = "ronda" + (ronda === 1 ? "" : " dos");
+    $("contador").textContent = "Carácter " + (indice + 1) + " de " + cola.length;
+    $("pinyin").textContent = actual.palabra.pinyin;
+    $("significado").textContent = actual.palabra.significado;
+    $("posicion").textContent = actual.total > 1
+      ? "Escribe el " + (actual.pos === 0 ? "primer" : (actual.pos === 1 && actual.total === 2 ? "segundo" : (actual.pos + 1) + ".º")) + " carácter"
+      : "Escribe el carácter";
+    dibujarCasillas();
+    $("btnSiguiente").disabled = true;
+    $("btnAyuda").disabled = false;
+    mensaje("Cargando…", "info");
+
+    var lienzo = $("lienzo");
+    lienzo.replaceChildren();
+    var t = tamano();
+    datosActual = null;
+    modoCalco = false;
+    ocultarPista();
+    writer = HanziWriter.create(lienzo, actual.car, {
+      width: t,
+      height: t,
+      padding: Math.round(t * 0.06),
+      showOutline: false,
+      showCharacter: false,
+      strokeColor: "#2a2118",
+      outlineColor: "#d8c6b0",
+      drawingColor: "#b3261e",
+      highlightColor: "#e2b340",
+      strokeAnimationSpeed: 1,
+      delayBetweenStrokes: 250,
+      charDataLoader: function (car, ok, mal) { cargarDatos(car, function (d) { datosActual = d; ok(d); }, mal); },
+      onLoadCharDataError: function () {
+        estado = "error";
+        mensaje("No se pudo cargar el carácter. Revisa la conexión a internet y recarga la página.", "mal");
+      }
+    });
+    iniciarQuiz(false);
+  }
+
+  var modoCalco = false;
+  var trazoActual = 0;
+  var datosActual = null;
+
+  function ocultarPista() { var s = $("pista"); s.setAttribute("hidden", ""); s.replaceChildren(); }
+
+  function mostrarPista(n) {
+    var s = $("pista");
+    if (!modoCalco || !datosActual || !datosActual.medians || n >= datosActual.medians.length) { ocultarPista(); return; }
+    s.removeAttribute("hidden");
+    s.replaceChildren();
+    var NS = "http://www.w3.org/2000/svg";
+    var g = document.createElementNS(NS, "g");
+    var wsvg = document.querySelector("#lienzo svg");
+    var wg = wsvg && wsvg.querySelector("g[transform]");
+    var vb = wsvg && (wsvg.getAttribute("viewBox") || ("0 0 " + wsvg.getAttribute("width") + " " + wsvg.getAttribute("height")));
+    if (!wg || !vb) { ocultarPista(); return; }
+    s.setAttribute("viewBox", vb);
+    g.setAttribute("transform", wg.getAttribute("transform"));
+    var pts = datosActual.medians[n];
+    var pl = document.createElementNS(NS, "polyline");
+    pl.setAttribute("points", pts.map(function (q) { return q[0] + "," + q[1]; }).join(" "));
+    g.appendChild(pl);
+    var c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", pts[0][0]); c.setAttribute("cy", pts[0][1]); c.setAttribute("r", 52);
+    g.appendChild(c);
+    var tx = document.createElementNS(NS, "text");
+    tx.setAttribute("transform", "translate(" + pts[0][0] + ", " + pts[0][1] + ") scale(1, -1)");
+    tx.textContent = String(n + 1);
+    g.appendChild(tx);
+    s.appendChild(g);
+  }
+
+  function iniciarQuiz(conModelo) {
+    writer.quiz({
+      showHintAfterMisses: conModelo ? 1 : false,
+      highlightOnComplete: true,
+      leniency: 1.1,
+      onMistake: function () {
+        if (estado !== "escribiendo") return;
+        errores++;
+        if (conModelo) mensaje("Casi. Sigue el trazo que se ilumina.", "mal");
+        else mensaje("Ese trazo no es. Inténtalo otra vez, o pulsa «Ayuda».", "mal");
+      },
+      onCorrectStroke: function (d) {
+        if (estado !== "escribiendo") return;
+        trazoActual = d.strokeNum + 1;
+        mostrarPista(trazoActual);
+        if (d.strokesRemaining > 0) mensaje(modoCalco ? "¡Bien! Ahora el trazo naranja (" + (trazoActual + 1) + ")." : "¡Bien! Sigue con el próximo trazo.", "ok");
+      },
+      onComplete: function () {
+        terminarCaracter();
+      }
+    });
+    estado = "escribiendo";
+    modoCalco = !!conModelo;
+    trazoActual = 0;
+    if (conModelo) { mostrarPista(0); mensaje("Calca cada trazo sobre el modelo. Empieza por el trazo naranja (1).", "info"); }
+    else { ocultarPista(); mensaje("Escribe el carácter con el dedo.", "info"); }
+  }
+
+  function terminarCaracter() {
+    if (estado === "listo") return;
+    estado = "listo";
+    ocultarPista();
+    $("btnAyuda").disabled = true;
+    $("btnSiguiente").disabled = false;
+    var falla = usoAyuda || errores >= ERRORES_PARA_REPETIR;
+    if (!resultadosPalabra[actual.ip]) resultadosPalabra[actual.ip] = {};
+    resultadosPalabra[actual.ip][actual.pos] = true;
+    dibujarCasillas();
+    if (ronda === 1) {
+      if (falla) { pendientes.push(actual); conAyuda.push(actual); }
+      else primera.push(actual);
+    } else {
+      if (falla) pendientes.push(actual);
+    }
+    if (falla && ronda > 1) mensaje("¡Lo lograste! Pero volverá a salir para que lo practiques sin ayuda.", "ok");
+    else if (falla) mensaje("¡Bien hecho! Este carácter saldrá otra vez en la segunda ronda.", "ok");
+    else mensaje("¡Muy bien! Carácter completo.", "ok");
+  }
+
+  function ayuda() {
+    if (estado !== "escribiendo" || !writer) return;
+    usoAyuda = true;
+    estado = "ayuda";
+    $("btnAyuda").disabled = true;
+    mensaje("Mira cómo se escribe…", "info");
+    writer.cancelQuiz();
+    writer.hideCharacter({ duration: 0 });
+    writer.animateCharacter({
+      onComplete: function () {
+        if (estado !== "ayuda") return;
+        writer.hideCharacter({ duration: 0 });
+        writer.showOutline({ duration: 200 });
+        iniciarQuiz(true);
+        $("btnAyuda").disabled = false;
+      }
+    });
+  }
+
+  function siguiente() {
+    if (estado !== "listo") return;
+    indice++;
+    if (indice < cola.length) { mostrar(); return; }
+    if (pendientes.length > 0) {
+      cola = pendientes;
+      pendientes = [];
+      indice = 0;
+      ronda++;
+      mostrar();
+      mensaje("Segunda ronda: otra vez los caracteres que necesitaron ayuda.", "info");
+      return;
+    }
+    resumen();
+  }
+
+  function etiqueta(e) {
+    var li = document.createElement("li");
+    var b = document.createElement("b");
+    b.textContent = e.car;
+    li.appendChild(b);
+    li.appendChild(document.createTextNode(e.palabra.pinyin + " · " + e.palabra.significado +
+      (e.total > 1 ? " (carácter " + (e.pos + 1) + " de " + e.total + ")" : "")));
+    return li;
+  }
+
+  function resumen() {
+    $("practica").hidden = true;
+    $("final").hidden = false;
+    var lp = $("listaPrimera"), la = $("listaAyuda");
+    lp.replaceChildren();
+    la.replaceChildren();
+    primera.forEach(function (e) { lp.appendChild(etiqueta(e)); });
+    conAyuda.forEach(function (e) { la.appendChild(etiqueta(e)); });
+    if (primera.length === 0) lp.appendChild(textoLi("Ninguno esta vez."));
+    if (conAyuda.length === 0) la.appendChild(textoLi("Ninguno. ¡Todo a la primera!"));
+    $("resumen").textContent = "A la primera: " + primera.length + " de " + TODOS.length + " caracteres.";
+    $("final").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function textoLi(t) { var li = document.createElement("li"); li.textContent = t; return li; }
+
+  $("btnAyuda").addEventListener("click", ayuda);
+  $("btnSiguiente").addEventListener("click", siguiente);
+  $("btnReiniciar").addEventListener("click", function () {
+    empezar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  if (typeof HanziWriter === "undefined") {
+    mensaje("No se pudo cargar el programa de escritura. Revisa la conexión a internet y recarga la página.", "mal");
+  } else {
+    empezar();
+  }
+
+  /* Para pruebas automáticas. */
+  window.__practica = {
+    datos: function () { return { ronda: ronda, indice: indice, estado: estado, errores: errores, usoAyuda: usoAyuda, car: actual && actual.car, pendientes: pendientes.map(function (e) { return e.car; }), total: TODOS.length }; },
+    writer: function () { return writer; }
+  };
+})();
+</script>
+</body>
+</html>
