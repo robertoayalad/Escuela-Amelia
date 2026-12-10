@@ -205,13 +205,13 @@
 (function () {
   /* ======================================================================
      LISTA DE LA PRÁCTICA. Para agregar más palabras, añade una línea aquí.
-     palabra: caracteres que se escriben · pinyin · significado (en español)
+     palabra: caracteres que se escriben · silabas: pinyin de cada carácter · pinyin de la palabra · significado (en español)
      ====================================================================== */
   var PRACTICA = [
-    { palabra: "中国", pinyin: "Zhōngguó", significado: "China" },
-    { palabra: "日本", pinyin: "Rìběn",    significado: "Japón" },
-    { palabra: "美国", pinyin: "Měiguó",   significado: "Estados Unidos" },
-    { palabra: "加拿", pinyin: "Jiānā",    significado: "inicio de Canadá, 加拿大" }
+    { palabra: "中国", silabas: ["zhōng", "guó"], pinyin: "Zhōngguó", significado: "China" },
+    { palabra: "日本", silabas: ["rì", "běn"],    pinyin: "Rìběn",    significado: "Japón" },
+    { palabra: "美国", silabas: ["měi", "guó"],   pinyin: "Měiguó",   significado: "Estados Unidos" },
+    { palabra: "加拿", silabas: ["jiā", "ná"],    pinyin: "Jiānā",    significado: "inicio de Canadá, 加拿大" }
   ];
   /* Errores (trazos fallados) a partir de los cuales el carácter pasa a la segunda ronda. */
   var ERRORES_PARA_REPETIR = 3;
@@ -223,7 +223,7 @@
   PRACTICA.forEach(function (p, ip) {
     var chars = Array.from(p.palabra);
     chars.forEach(function (c, i) {
-      TODOS.push({ car: c, palabra: p, pos: i, total: chars.length, ip: ip });
+      TODOS.push({ car: c, sil: (p.silabas && p.silabas[i]) || p.pinyin, palabra: p, pos: i, total: chars.length, ip: ip });
     });
   });
 
@@ -297,8 +297,10 @@
     r.textContent = ronda === 1 ? "Primera ronda" : "Segunda ronda";
     r.className = "ronda" + (ronda === 1 ? "" : " dos");
     $("contador").textContent = "Carácter " + (indice + 1) + " de " + cola.length;
-    $("pinyin").textContent = actual.palabra.pinyin;
-    $("significado").textContent = actual.palabra.significado;
+    $("pinyin").textContent = actual.sil;
+    $("significado").textContent = actual.total > 1
+      ? "de " + actual.palabra.pinyin + " (" + actual.palabra.significado + ")"
+      : actual.palabra.significado;
     $("posicion").textContent = actual.total > 1
       ? "Escribe el " + (actual.pos === 0 ? "primer" : (actual.pos === 1 && actual.total === 2 ? "segundo" : (actual.pos + 1) + ".º")) + " carácter"
       : "Escribe el carácter";
@@ -456,8 +458,7 @@
     var b = document.createElement("b");
     b.textContent = e.car;
     li.appendChild(b);
-    li.appendChild(document.createTextNode(e.palabra.pinyin + " · " + e.palabra.significado +
-      (e.total > 1 ? " (carácter " + (e.pos + 1) + " de " + e.total + ")" : "")));
+    li.appendChild(document.createTextNode(e.sil + (e.total > 1 ? " · de " + e.palabra.palabra + " " + e.palabra.pinyin + " (" + e.palabra.significado + ")" : " · " + e.palabra.significado)));
     return li;
   }
 
