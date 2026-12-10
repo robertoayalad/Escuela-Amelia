@@ -667,6 +667,7 @@
 
     if (bien) {
       mensaje(falla ? "¡Bien! Este carácter volverá a salir en la segunda ronda." : "¡Muy bien! Tu dibujo tiene todas las partes del carácter.", "ok");
+      $("falta").textContent = "";
       $("panelModelo").hidden = false;
       mostrarModeloLateral();
     } else {
