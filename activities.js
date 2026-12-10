@@ -74,7 +74,7 @@ window.ESCUELA_ACTIVITIES = [
     tint: "#fdecea",
     shadow: "#7d1712",
     activities: [
-      { title: "Escribir caracteres chinos", href: "chino/escribir-caracteres.html", detail: "他是谁？ Países: 中国, 日本, 美国, 加拿. Trazo por trazo, con Ayuda y segunda ronda" },
+      { title: "Escribir caracteres chinos", href: "chino/escribir-caracteres.html", detail: "他是谁？ Países: 中国, 日本, 美国, 加拿. Dibuja con el dedo, pulsa «Comprobar»; con Ayuda y segunda ronda" },
     ],
   },
   {

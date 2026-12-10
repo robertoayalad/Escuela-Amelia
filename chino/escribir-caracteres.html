@@ -150,6 +150,20 @@
     .lista li b { font-size: 1.8rem; font-family: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; margin-right: 6px; }
     .lista.primera li { border-color: #29a45c; background: var(--ok-bg); }
     .lista.ayuda li { border-color: #c8922a; background: #fff8e0; }
+    .comparar { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; align-items: flex-start; }
+    .col { flex: 1 1 300px; max-width: 420px; min-width: 0; }
+    .col .zona { width: 100%; }
+    .etiqueta-col { text-align: center; font-weight: 700; color: var(--night); margin: 0 0 8px; font-size: 1.2rem; min-height: 1.4em; }
+    .col-modelo .etiqueta-col { color: var(--red); }
+    .zona.modelo { border-color: #c8922a; background: #fffaf0; }
+    .falta { text-align: center; color: var(--bad); font-weight: 700; margin: 8px 0 0; font-size: 1.05rem; }
+    #tinta { z-index: 2; }
+    #tinta polyline, #tintaModelo polyline { fill: none; stroke: #1c1712; stroke-linecap: round; stroke-linejoin: round; }
+    #tintaModelo { z-index: 2; }
+    #tintaModelo polyline { stroke: #b3261e; opacity: .55; }
+    .btn.comprobar { background: #2e7d4f; color: #fff; border-color: #1f5c39; box-shadow: 3px 3px 0 #1f5c39; }
+    .btn.comprobar:disabled { background: #b9b3c9; border-color: #d8d2e6; box-shadow: none; cursor: default; }
+    .btn.borrar { background: #efe5d8; color: var(--ink); border-color: #d8c6b0; min-width: 110px; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -158,7 +172,7 @@
 <div class="wrap">
   <header class="cab">
     <h1>Escribir caracteres chinos</h1>
-    <p>他是谁？ · Países. Mira el pinyin y el significado, y escribe cada carácter con el dedo, trazo por trazo.</p>
+    <p>他是谁？ · Países. Mira el pinyin y el significado, y dibuja cada carácter con el dedo y pulsa «Comprobar».</p>
   </header>
 
   <section class="card" id="practica">
@@ -169,22 +183,45 @@
     </div>
     <p class="posicion" id="posicion"></p>
     <div class="casillas" id="casillas" aria-hidden="true"></div>
-    <div class="zona" id="zona">
-      <svg class="guia" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="50" y1="0" x2="50" y2="100"/>
-        <line x1="0" y1="50" x2="100" y2="50"/>
-        <line x1="0" y1="0" x2="100" y2="100"/>
-        <line x1="100" y1="0" x2="0" y2="100"/>
-      </svg>
-      <div id="lienzo"></div>
-      <svg class="guia" id="pista" viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid meet" aria-hidden="true" hidden></svg>
+    <div class="comparar" id="comparar">
+      <div class="col col-dibujo">
+        <p class="etiqueta-col">Tu dibujo</p>
+        <div class="zona" id="zona">
+          <svg class="guia" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="50" y1="0" x2="50" y2="100"/>
+            <line x1="0" y1="50" x2="100" y2="50"/>
+            <line x1="0" y1="0" x2="100" y2="100"/>
+            <line x1="100" y1="0" x2="0" y2="100"/>
+          </svg>
+          <div id="lienzo"></div>
+          <svg class="guia" id="pista" viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid meet" aria-hidden="true" hidden></svg>
+          <svg class="guia" id="tintaModelo" viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+          <svg class="guia" id="tinta" viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <div class="col col-modelo" id="panelModelo" hidden>
+        <p class="etiqueta-col">Así se escribe:</p>
+        <div class="zona modelo" id="zonaModelo">
+          <svg class="guia" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="50" y1="0" x2="50" y2="100"/>
+            <line x1="0" y1="50" x2="100" y2="50"/>
+            <line x1="0" y1="0" x2="100" y2="100"/>
+            <line x1="100" y1="0" x2="0" y2="100"/>
+          </svg>
+          <div id="lienzoModelo"></div>
+        </div>
+        <p class="falta" id="falta"></p>
+      </div>
     </div>
     <p class="mensaje info" id="mensaje" aria-live="polite"></p>
     <div class="acciones">
       <button type="button" class="btn ayuda" id="btnAyuda">Ayuda</button>
+      <button type="button" class="btn borrar" id="btnBorrar">Borrar</button>
+      <button type="button" class="btn comprobar" id="btnComprobar">Comprobar</button>
+      <button type="button" class="btn borrar" id="btnOtraVez" hidden>Intentar otra vez</button>
       <button type="button" class="btn principal" id="btnSiguiente" disabled>Siguiente</button>
     </div>
-    <p class="nota">Si no recuerdas el carácter, pulsa «Ayuda»: verás cómo se escribe y luego podrás calcarlo sobre el modelo.</p>
+    <p class="nota">Dibuja todo el carácter con el dedo y pulsa «Comprobar». El orden de los trazos no importa. Si no lo recuerdas, pulsa «Ayuda» para ver cómo se escribe.</p>
   </section>
 
   <section class="card final" id="final" hidden>
@@ -213,8 +250,6 @@
     { palabra: "美国", silabas: ["měi", "guó"],   pinyin: "Měiguó",   significado: "Estados Unidos" },
     { palabra: "加拿", silabas: ["jiā", "ná"],    pinyin: "Jiānā",    significado: "inicio de Canadá, 加拿大" }
   ];
-  /* Errores (trazos fallados) a partir de los cuales el carácter pasa a la segunda ronda. */
-  var ERRORES_PARA_REPETIR = 3;
 
   var DATOS = "https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/";
 
@@ -315,6 +350,16 @@
     datosActual = null;
     modoCalco = false;
     ocultarPista();
+    trazosUsuario = [];
+    trazoEnCurso = null;
+    revisado = false;
+    ultimoBien = false;
+    marcadoSegunda = false;
+    contado = false;
+    $("tinta").replaceChildren();
+    $("tintaModelo").replaceChildren();
+    $("panelModelo").hidden = true;
+    $("falta").textContent = "";
     writer = HanziWriter.create(lienzo, actual.car, {
       width: t,
       height: t,
@@ -323,7 +368,10 @@
       showCharacter: false,
       strokeColor: "#2a2118",
       outlineColor: "#d8c6b0",
-      drawingColor: "#b3261e",
+      drawingColor: "#1c1712",
+      /* Ancho del trazo del dedo, en unidades del carácter (1024 = ancho del carácter).
+         ~58 unidades ≈ 20 px en la tablet, parecido al grosor de los trazos del modelo. */
+      drawingWidth: 58,
       highlightColor: "#e2b340",
       strokeAnimationSpeed: 1,
       delayBetweenStrokes: 250,
@@ -333,7 +381,18 @@
         mensaje("No se pudo cargar el carácter. Revisa la conexión a internet y recarga la página.", "mal");
       }
     });
-    iniciarQuiz(false);
+    estado = "cargando";
+    actualizarBotones();
+    esperarDatos();
+  }
+
+  function esperarDatos() {
+    var intentos = 0;
+    (function mirar() {
+      if (datosActual) { estado = "escribiendo"; mensaje("Dibuja el carácter con el dedo y pulsa «Comprobar».", "info"); actualizarBotones(); return; }
+      if (++intentos > 100) return;
+      setTimeout(mirar, 100);
+    })();
   }
 
   var modoCalco = false;
@@ -369,76 +428,298 @@
     s.appendChild(g);
   }
 
-  function iniciarQuiz(conModelo) {
-    writer.quiz({
-      showHintAfterMisses: conModelo ? 1 : false,
-      highlightOnComplete: true,
-      leniency: 1.1,
-      onMistake: function () {
-        if (estado !== "escribiendo") return;
-        errores++;
-        if (conModelo) mensaje("Casi. Sigue el trazo que se ilumina.", "mal");
-        else mensaje("Ese trazo no es. Inténtalo otra vez, o pulsa «Ayuda».", "mal");
-      },
-      onCorrectStroke: function (d) {
-        if (estado !== "escribiendo") return;
-        trazoActual = d.strokeNum + 1;
-        mostrarPista(trazoActual);
-        if (d.strokesRemaining > 0) mensaje(modoCalco ? "¡Bien! Ahora el trazo naranja (" + (trazoActual + 1) + ")." : "¡Bien! Sigue con el próximo trazo.", "ok");
-      },
-      onComplete: function () {
-        terminarCaracter();
-      }
-    });
-    estado = "escribiendo";
-    modoCalco = !!conModelo;
-    trazoActual = 0;
-    if (conModelo) { mostrarPista(0); mensaje("Calca cada trazo sobre el modelo. Empieza por el trazo naranja (1).", "info"); }
-    else { ocultarPista(); mensaje("Escribe el carácter con el dedo.", "info"); }
+  /* ================= Dibujo libre y comprobación ================= */
+  var trazosUsuario = [];     /* cada trazo: lista de puntos [x, y] en coordenadas del carácter */
+  var trazoEnCurso = null;
+  var revisado = false;       /* ya se pulsó Comprobar en este carácter */
+  var contado = false;       /* ya se decidió si este carácter vuelve a la segunda ronda */
+  var marcadoSegunda = false; /* este carácter ya falló o usó Ayuda: irá a la segunda ronda */
+  var modeloWriter = null;
+  var PINCEL = 58;            /* ancho del pincel, en unidades del carácter */
+  var N_MUESTRAS = 24;
+
+  function grupoWriter() {
+    var wsvg = document.querySelector("#lienzo svg");
+    return wsvg ? wsvg.querySelector("g[transform]") : null;
   }
 
-  function terminarCaracter() {
-    if (estado === "listo") return;
-    estado = "listo";
-    ocultarPista();
-    $("btnAyuda").disabled = true;
-    $("btnSiguiente").disabled = false;
-    var falla = usoAyuda || errores >= ERRORES_PARA_REPETIR;
+  function prepararCapa(id) {
+    var capa = $(id);
+    var wsvg = document.querySelector("#lienzo svg");
+    var g = grupoWriter();
+    if (!wsvg || !g) return null;
+    var vb = wsvg.getAttribute("viewBox") || ("0 0 " + wsvg.getAttribute("width") + " " + wsvg.getAttribute("height"));
+    capa.setAttribute("viewBox", vb);
+    capa.replaceChildren();
+    var gg = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    gg.setAttribute("transform", g.getAttribute("transform"));
+    capa.appendChild(gg);
+    return gg;
+  }
+
+  function clienteACaracter(cx, cy) {
+    var g = grupoWriter();
+    if (!g) return null;
+    var svg = g.ownerSVGElement;
+    var pt = svg.createSVGPoint();
+    pt.x = cx; pt.y = cy;
+    var m = g.getScreenCTM();
+    if (!m) return null;
+    var r = pt.matrixTransform(m.inverse());
+    return [r.x, r.y];
+  }
+
+  function redibujarTinta() {
+    var g = prepararCapa("tinta");
+    if (!g) return;
+    var todos = trazosUsuario.slice();
+    if (trazoEnCurso && trazoEnCurso.length) todos.push(trazoEnCurso);
+    todos.forEach(function (t) {
+      var pl = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+      if (t.length === 1) {
+        pl.setAttribute("points", t[0][0] + "," + t[0][1] + " " + (t[0][0] + 0.1) + "," + t[0][1]);
+      } else {
+        pl.setAttribute("points", t.map(function (q) { return q[0] + "," + q[1]; }).join(" "));
+      }
+      pl.setAttribute("stroke-width", PINCEL);
+      g.appendChild(pl);
+    });
+  }
+
+  function puedeDibujar() {
+    return (estado === "escribiendo") && !revisado && !!datosActual;
+  }
+
+  var punteroActivo = null;
+  function alBajar(e) {
+    if (!puedeDibujar() || punteroActivo !== null) return;
+    var p = clienteACaracter(e.clientX, e.clientY);
+    if (!p) return;
+    punteroActivo = e.pointerId;
+    try { $("zona").setPointerCapture(e.pointerId); } catch (err) {}
+    trazoEnCurso = [p];
+    redibujarTinta();
+    e.preventDefault();
+  }
+  function alMover(e) {
+    if (punteroActivo !== e.pointerId || !trazoEnCurso) return;
+    var p = clienteACaracter(e.clientX, e.clientY);
+    if (!p) return;
+    var ult = trazoEnCurso[trazoEnCurso.length - 1];
+    if (Math.hypot(p[0] - ult[0], p[1] - ult[1]) < 6) return;
+    trazoEnCurso.push(p);
+    redibujarTinta();
+    e.preventDefault();
+  }
+  function alSubir(e) {
+    if (punteroActivo !== e.pointerId) return;
+    punteroActivo = null;
+    if (trazoEnCurso && trazoEnCurso.length) trazosUsuario.push(trazoEnCurso);
+    trazoEnCurso = null;
+    redibujarTinta();
+    actualizarBotones();
+  }
+
+  function actualizarBotones() {
+    var hayTinta = trazosUsuario.length > 0;
+    $("btnBorrar").hidden = revisado;
+    $("btnBorrar").disabled = !hayTinta;
+    $("btnComprobar").hidden = revisado;
+    $("btnComprobar").disabled = !hayTinta || estado !== "escribiendo";
+    $("btnOtraVez").hidden = !(revisado && !ultimoBien);
+    $("btnSiguiente").disabled = !revisado;
+    $("btnAyuda").disabled = revisado || estado !== "escribiendo";
+  }
+  var ultimoBien = false;
+
+  function borrarDibujo() {
+    trazosUsuario = [];
+    trazoEnCurso = null;
+    redibujarTinta();
+    actualizarBotones();
+  }
+
+  function otraVez() {
+    revisado = false;
+    ultimoBien = false;
+    borrarDibujo();
+    $("panelModelo").hidden = true;
+    $("tintaModelo").replaceChildren();
+    mensaje("Dibuja otra vez el carácter y pulsa «Comprobar».", "info");
+  }
+
+  /* ---------- Geometría para comparar ---------- */
+  function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  function largo(pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += dist(pts[i - 1], pts[i]); return L; }
+  function remuestrear(pts, n) {
+    if (pts.length === 1) { var o = []; for (var k = 0; k < n; k++) o.push(pts[0]); return o; }
+    var L = largo(pts);
+    if (L === 0) { var z = []; for (var k2 = 0; k2 < n; k2++) z.push(pts[0]); return z; }
+    var paso = L / (n - 1);
+    var out = [pts[0]];
+    var i = 1, prev = pts[0], acum = 0;
+    for (var k3 = 1; k3 < n - 1; k3++) {
+      var objetivo = paso * k3;
+      while (i < pts.length) {
+        var d = dist(prev, pts[i]);
+        if (acum + d >= objetivo) {
+          var t = d === 0 ? 0 : (objetivo - acum) / d;
+          out.push([prev[0] + (pts[i][0] - prev[0]) * t, prev[1] + (pts[i][1] - prev[1]) * t]);
+          break;
+        }
+        acum += d; prev = pts[i]; i++;
+      }
+      if (i >= pts.length) out.push(pts[pts.length - 1]);
+    }
+    out.push(pts[pts.length - 1]);
+    return out;
+  }
+  function distPuntoSegmento(p, a, b) {
+    var vx = b[0] - a[0], vy = b[1] - a[1];
+    var L2 = vx * vx + vy * vy;
+    var t = L2 === 0 ? 0 : ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / L2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(p[0] - (a[0] + t * vx), p[1] - (a[1] + t * vy));
+  }
+  function distPuntoPolilinea(p, poli) {
+    if (poli.length === 1) return dist(p, poli[0]);
+    var m = Infinity;
+    for (var i = 1; i < poli.length; i++) m = Math.min(m, distPuntoSegmento(p, poli[i - 1], poli[i]));
+    return m;
+  }
+  function mediaDistancia(muestras, poli) {
+    var s = 0;
+    for (var i = 0; i < muestras.length; i++) s += distPuntoPolilinea(muestras[i], poli);
+    return s / muestras.length;
+  }
+  /* Puntaje de parecido (menor = más parecido), en unidades del carácter.
+     No depende de la dirección. El largo pesa poco: se mira sobre todo si el trazo
+     dibujado está encima del trazo del modelo, y un poco si cubre el trazo del modelo. */
+  function parecido(usuario, modelo) {
+    var mu = remuestrear(usuario, N_MUESTRAS);
+    var mm = remuestrear(modelo, N_MUESTRAS);
+    var dUM = mediaDistancia(mu, modelo);
+    var dMU = mediaDistancia(mm, usuario);
+    return dUM + 0.3 * dMU;
+  }
+
+  var UMBRAL_PARECIDO = 150;  /* generoso: basta con que esté más o menos en su lugar y con su forma */
+  var UMBRAL_REPASO = 110;    /* un trazo que sobra se ignora solo si casi coincide con un trazo del modelo (lo repasó) */
+
+  function comprobar() {
+    if (revisado || estado !== "escribiendo" || !datosActual) return;
+    if (trazoEnCurso && trazoEnCurso.length) { trazosUsuario.push(trazoEnCurso); trazoEnCurso = null; }
+    if (!trazosUsuario.length) return;
+    var modelos = datosActual.medians;
+    var nM = modelos.length, nU = trazosUsuario.length;
+    var costo = [];
+    for (var i = 0; i < nU; i++) {
+      costo.push([]);
+      for (var j = 0; j < nM; j++) costo[i].push(parecido(trazosUsuario[i], modelos[j]));
+    }
+    /* Asignación uno a uno de menor costo (voraz). */
+    var usadoU = {}, usadoM = {}, pares = [];
+    while (true) {
+      var mejor = Infinity, bi = -1, bj = -1;
+      for (var a = 0; a < nU; a++) {
+        if (usadoU[a]) continue;
+        for (var b = 0; b < nM; b++) {
+          if (usadoM[b]) continue;
+          if (costo[a][b] < mejor) { mejor = costo[a][b]; bi = a; bj = b; }
+        }
+      }
+      if (bi < 0 || mejor > UMBRAL_PARECIDO) break;
+      usadoU[bi] = true; usadoM[bj] = true; pares.push([bi, bj, mejor]);
+    }
+    var faltan = [];
+    for (var j2 = 0; j2 < nM; j2++) if (!usadoM[j2]) faltan.push(j2);
+    var extras = [];
+    for (var i2 = 0; i2 < nU; i2++) {
+      if (usadoU[i2]) continue;
+      /* Un trazo que sobra solo cuenta como garabato si no se parece a ningún trazo del modelo
+         (si repasa un trazo ya hecho, se ignora). */
+      var cerca = false;
+      for (var j3 = 0; j3 < nM; j3++) {
+        if (parecido(trazosUsuario[i2], modelos[j3]) <= UMBRAL_REPASO) { cerca = true; break; }
+      }
+      if (!cerca) extras.push(i2);
+    }
+    var bien = faltan.length === 0 && extras.length === 0;
+    revisado = true;
+    ultimoBien = bien;
+    mostrarResultado(bien, faltan, extras, pares);
+  }
+
+  function mostrarResultado(bien, faltan, extras, pares) {
+    var falla = !bien || usoAyuda || marcadoSegunda;
+    var yaContado = contado;
+    contado = true;
+    if (falla) marcadoSegunda = true;
+    if (!yaContado && ronda === 1) {
+      if (falla) { pendientes.push(actual); conAyuda.push(actual); }
+      else primera.push(actual);
+    } else if (!yaContado && falla) {
+      pendientes.push(actual);
+    }
     if (!resultadosPalabra[actual.ip]) resultadosPalabra[actual.ip] = {};
     resultadosPalabra[actual.ip][actual.pos] = true;
     dibujarCasillas();
-    if (ronda === 1) {
-      if (falla) { pendientes.push(actual); conAyuda.push(actual); }
-      else primera.push(actual);
+
+    if (bien) {
+      mensaje(falla ? "¡Bien! Este carácter volverá a salir en la segunda ronda." : "¡Muy bien! Tu dibujo tiene todas las partes del carácter.", "ok");
+      $("panelModelo").hidden = false;
+      mostrarModeloLateral();
     } else {
-      if (falla) pendientes.push(actual);
+      var partes = [];
+      if (faltan.length) partes.push(faltan.length === 1 ? "Parece que falta 1 trazo." : "Parece que faltan " + faltan.length + " trazos.");
+      if (extras.length) partes.push(extras.length === 1 ? "Hay 1 trazo que no corresponde al carácter." : "Hay " + extras.length + " trazos que no corresponden al carácter.");
+      mensaje("Todavía no se parece. Compara tu dibujo con el modelo. Este carácter volverá en la segunda ronda.", "mal");
+      $("falta").textContent = partes.join(" ");
+      $("panelModelo").hidden = false;
+      mostrarModeloLateral();
     }
-    if (falla && ronda > 1) mensaje("¡Lo lograste! Pero volverá a salir para que lo practiques sin ayuda.", "ok");
-    else if (falla) mensaje("¡Bien hecho! Este carácter saldrá otra vez en la segunda ronda.", "ok");
-    else mensaje("¡Muy bien! Carácter completo.", "ok");
+    actualizarBotones();
+  }
+
+  function mostrarModeloLateral() {
+    var cont = $("lienzoModelo");
+    cont.replaceChildren();
+    var t = Math.max(160, Math.floor($("zonaModelo").clientWidth) - 8);
+    modeloWriter = HanziWriter.create(cont, actual.car, {
+      width: t, height: t, padding: Math.round(t * 0.06),
+      showOutline: false, showCharacter: true,
+      strokeColor: "#1c1712",
+      charDataLoader: cargarDatos
+    });
+  }
+
+  /* Compatibilidad: ya no se usa el quiz de Hanzi Writer. */
+  function iniciarQuiz() {
+    estado = "escribiendo";
+    actualizarBotones();
   }
 
   function ayuda() {
-    if (estado !== "escribiendo" || !writer) return;
+    if (estado !== "escribiendo" || !writer || revisado) return;
     usoAyuda = true;
     estado = "ayuda";
     $("btnAyuda").disabled = true;
     mensaje("Mira cómo se escribe…", "info");
-    writer.cancelQuiz();
     writer.hideCharacter({ duration: 0 });
     writer.animateCharacter({
       onComplete: function () {
         if (estado !== "ayuda") return;
         writer.hideCharacter({ duration: 0 });
         writer.showOutline({ duration: 200 });
-        iniciarQuiz(true);
-        $("btnAyuda").disabled = false;
+        estado = "escribiendo";
+        actualizarBotones();
+        mensaje("Ahora calca el carácter sobre el modelo y pulsa «Comprobar». El orden de los trazos no importa.", "info");
       }
     });
   }
 
   function siguiente() {
-    if (estado !== "listo") return;
+    if (!revisado) return;
     indice++;
     if (indice < cola.length) { mostrar(); return; }
     if (pendientes.length > 0) {
@@ -478,6 +759,16 @@
   function textoLi(t) { var li = document.createElement("li"); li.textContent = t; return li; }
 
   $("btnAyuda").addEventListener("click", ayuda);
+  $("btnBorrar").addEventListener("click", borrarDibujo);
+  $("btnComprobar").addEventListener("click", comprobar);
+  $("btnOtraVez").addEventListener("click", otraVez);
+  (function () {
+    var z = $("zona");
+    z.addEventListener("pointerdown", alBajar);
+    z.addEventListener("pointermove", alMover);
+    z.addEventListener("pointerup", alSubir);
+    z.addEventListener("pointercancel", alSubir);
+  })();
   $("btnSiguiente").addEventListener("click", siguiente);
   $("btnReiniciar").addEventListener("click", function () {
     empezar();
@@ -493,7 +784,9 @@
   /* Para pruebas automáticas. */
   window.__practica = {
     datos: function () { return { ronda: ronda, indice: indice, estado: estado, errores: errores, usoAyuda: usoAyuda, car: actual && actual.car, pendientes: pendientes.map(function (e) { return e.car; }), total: TODOS.length }; },
-    writer: function () { return writer; }
+    writer: function () { return writer; },
+    trazos: function () { return trazosUsuario; },
+    comprobar: comprobar
   };
 })();
 </script>
