@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241848">
+  <title>Los accidentes del verbo: práctica completa — Prácticas Amelita</title>
+  <link rel="icon" href="../icons/favicon-32.png" type="image/png" sizes="32x32">
+  <style>
+    :root {
+      --ink: #24344d;
+      --muted: #63748a;
+      --paper: #f4f7fb;
+      --night: #241848;
+      --gold: #e2b340;
+      --cream: #fff8e8;
+      --blue: #2059a6;
+      --blue2: #2869c5;
+      --ok: #1f7a45;
+      --ok-bg: #e8f8ec;
+      --ok-bd: #29a45c;
+      --bad: #a33030;
+      --bad-bg: #fff0f0;
+      --bad-bd: #df5555;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Arial, "Segoe UI", sans-serif;
+      font-size: 19px;
+      line-height: 1.45;
+      background: var(--paper);
+    }
+    .portal-volver {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 12px 20px 0;
+      font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, "Liberation Serif", "Times New Roman", serif;
+    }
+    .portal-volver a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 14px 6px 10px;
+      color: #3a2712;
+      background: #f6e6c2;
+      border: 2px solid #e2b340;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 17px;
+      box-shadow: 2px 2px 0 #e2b340;
+    }
+    .portal-volver a:focus-visible { outline: 3px solid var(--night); outline-offset: 3px; }
+    .wrap { width: min(900px, calc(100% - 32px)); margin: 0 auto; padding: 8px 0 56px; }
+    header.cab {
+      text-align: center;
+      color: var(--cream);
+      background: linear-gradient(180deg, #2f6fc9 0%, #2059a6 72%, #17427d 100%);
+      border: 3px solid var(--gold);
+      border-radius: 28px;
+      box-shadow: 6px 6px 0 #12305a;
+      padding: 26px 22px 24px;
+      margin: 12px 0 18px;
+    }
+    header.cab h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 5vw, 2.5rem);
+      line-height: 1.1;
+      color: var(--cream);
+    }
+    header.cab p { margin: 10px 0 0; color: #e8f0fd; font-size: 1.1rem; }
+    .barra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 3px solid var(--blue);
+      border-radius: 18px;
+      padding: 12px;
+      margin: 0 0 20px;
+      box-shadow: 4px 4px 0 #c9d8f0;
+    }
+    .barra .puntaje { font-weight: 700; font-size: 1.15rem; color: var(--blue); flex: 1 1 150px; text-align: center; }
+    .btn {
+      font: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 18px;
+      min-height: 50px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn.principal { background: var(--night); color: var(--cream); border-color: var(--gold); box-shadow: 3px 3px 0 #c8922a; }
+    .btn.principal:hover, .btn.principal:active { background: #3a2a6e; }
+    .btn.ok { background: #2e7d4f; color: #fff; }
+    .btn.ok:hover, .btn.ok:active { background: #256843; }
+    .btn.sec { background: #eaf0f8; color: var(--ink); font-weight: 600; }
+    .btn:focus-visible { outline: 3px solid var(--night); outline-offset: 3px; }
+    .aviso {
+      background: #fff6df;
+      border: 2px solid #c8922a;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin: 0 0 20px;
+    }
+    .aviso a { color: var(--blue); font-weight: 700; }
+    .card {
+      background: #fff;
+      border: 2px solid #dce5f2;
+      border-radius: 22px;
+      padding: 22px;
+      margin: 0 0 22px;
+      box-shadow: 0 4px 16px #20305012;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      color: var(--blue);
+      font-size: clamp(1.3rem, 3vw, 1.65rem);
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card h2 .n {
+      display: inline-flex;
+      min-width: 36px; height: 36px;
+      padding: 0 8px;
+      border-radius: 18px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 18px;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .instr { color: var(--muted); margin: 0 0 14px; font-size: 17px; }
+    .repaso { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .bloque {
+      border: 2px solid #e3eaf5;
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: #f8fbff;
+    }
+    .bloque.ancho { grid-column: 1 / -1; }
+    .bloque h3 { margin: 0 0 6px; color: #2762ad; font-size: 1.15rem; }
+    .bloque p { margin: 0 0 8px; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 17px; }
+    table.mini th, table.mini td { border: 1px solid #d3deee; padding: 7px 9px; text-align: left; vertical-align: top; }
+    table.mini th { background: #e8f0fd; color: var(--blue); }
+    .tabla-scroll { overflow-x: auto; }
+    .item {
+      border: 2px solid #e3eaf5;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 0 0 12px;
+      background: #fbfdff;
+    }
+    .item.ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+    .item.bad { border-color: var(--bad-bd); background: var(--bad-bg); }
+    .enunciado { display: block; font-weight: 700; margin: 0 0 8px; }
+    .num { display: inline-block; min-width: 28px; color: var(--blue); }
+    .opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .opciones.una-col { grid-template-columns: 1fr; }
+    .opcion {
+      font: inherit;
+      font-size: 17px;
+      text-align: left;
+      padding: 13px 14px;
+      min-height: 50px;
+      background: #f7faff;
+      border: 2px solid #dce5f2;
+      border-radius: 12px;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .opcion:hover { border-color: #4385e6; }
+    .opcion.elegida { border-color: var(--blue2); background: #e3edfc; box-shadow: inset 0 0 0 1px var(--blue2); }
+    .opcion.correcta { border-color: var(--ok-bd); background: #d4f2dd; }
+    .opcion.incorrecta { border-color: var(--bad-bd); background: #ffdede; }
+    input[type="text"] {
+      font: inherit;
+      font-size: 20px;
+      width: 100%;
+      max-width: 360px;
+      padding: 10px 12px;
+      min-height: 50px;
+      border: 2px solid #c9d6ea;
+      border-radius: 12px;
+      color: var(--ink);
+      background: #fff;
+    }
+    input[type="text"]:focus { outline: 3px solid #bcd3f5; border-color: var(--blue2); }
+    input.corto { max-width: 150px; text-align: center; font-weight: 700; }
+    .campo.ok input { border-color: var(--ok-bd); background: #d9f3e1; }
+    .campo.bad input { border-color: var(--bad-bd); background: #ffe0e0; }
+    .hueco { display: inline-flex; vertical-align: middle; margin: 4px 4px; }
+    .hueco input { width: 190px; max-width: 60vw; text-align: center; font-weight: 700; }
+    .oracion { font-size: 20px; line-height: 1.9; }
+    .verbo { color: var(--blue); font-weight: 700; text-decoration: underline; }
+    .fila-campos { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 8px; }
+    .campo { display: flex; flex-direction: column; gap: 4px; }
+    .campo > span, .campo > label { font-size: 15px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; }
+    .fb { display: none; margin: 8px 0 0; font-size: 16.5px; }
+    .campo .fb { margin-top: 4px; max-width: 360px; }
+    .campo.ok > .fb, .campo.bad > .fb, .item.ok > .fb, .item.bad > .fb { display: block; }
+    .fb.ok, .campo.ok > .fb, .item.ok > .fb, .pistas .fb.ok { color: var(--ok); }
+    .pistas .fb.bad { color: var(--bad); }
+    .pistas .fb.ok, .pistas .fb.bad { display: block; }
+    .hueco input.ok { border-color: var(--ok-bd); background: #d9f3e1; }
+    .hueco input.bad { border-color: var(--bad-bd); background: #ffe0e0; }
+    .pistas:empty { display: none; }
+    .campo-suelto.ok input { border-color: var(--ok-bd); background: #d9f3e1; }
+    .campo-suelto.bad input { border-color: var(--bad-bd); background: #ffe0e0; }
+    .fb.bad, .campo.bad > .fb, .item.bad > .fb { color: var(--bad); }
+    .acciones-sec { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
+    .res-sec { font-weight: 700; color: var(--blue); }
+    table.conj { width: 100%; border-collapse: collapse; }
+    table.conj th, table.conj td { border: 1px solid #d3deee; padding: 10px; text-align: left; }
+    table.conj th { background: #e8f0fd; color: var(--blue); }
+    table.conj td.pron { font-weight: 700; width: 30%; }
+    table.conj input { max-width: 260px; }
+    .analisis { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .analisis .campo { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 12px; align-items: start; }
+    .analisis .campo > span { padding-top: 12px; }
+    .analisis .campo > .fb { grid-column: 2; }
+    .analisis .opciones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .analisis .opciones .opcion { text-align: center; }
+    .clave { margin-top: 12px; }
+    .clave summary { cursor: pointer; font-weight: 700; color: var(--blue); min-height: 44px; display: flex; align-items: center; }
+    @media (max-width: 560px) {
+      .analisis .campo { grid-template-columns: 1fr; }
+      .analisis .campo > span { padding-top: 0; }
+      .analisis .campo > .fb { grid-column: 1; }
+    }
+    .analisis .campo input { max-width: 100%; }
+    .final { text-align: center; }
+    .final .grande { font-size: 52px; font-weight: 700; color: var(--blue); margin: 6px 0; }
+    .final .mensaje { font-size: 22px; font-weight: 700; margin: 0 0 6px; }
+    .final .acciones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 14px; }
+    .volver-practica {
+      display: inline-flex;
+      align-items: center;
+      min-height: 50px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: #eaf0f8;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    @media (max-width: 640px) {
+      body { font-size: 18px; }
+      .wrap { width: min(900px, calc(100% - 20px)); }
+      .card { padding: 14px; }
+      .repaso { grid-template-columns: 1fr; }
+      .opciones { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav class="portal-volver" aria-label="Inicio"><a href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><polygon points="36,4 14,36 30,36 22,60 54,26 36,28" fill="#c8922a"/></svg>← Volver al inicio</a></nav>
+<div class="wrap">
+  <header class="cab">
+    <h1>Los accidentes del verbo: práctica completa</h1>
+    <p>Lengua y Literatura · 5.º · Lección del jueves 10 de diciembre. Elige o escribe cada respuesta y pulsa «Revisar» en cada parte.</p>
+  </header>
+
+  <div class="barra">
+    <button type="button" class="btn principal" id="btnTodo" title="Llena todas las respuestas con la respuesta correcta">Llenar respuestas</button>
+    <button type="button" class="btn ok" id="btnRevisarTodo">Revisar todo</button>
+    <button type="button" class="btn sec" id="btnBorrar">Borrar todo</button>
+    <div class="puntaje" id="puntaje">Puntaje: – / 40</div>
+  </div>
+
+  <p class="aviso">Si te falta un acento, igual cuenta como bien, pero te mostramos cómo se escribe. La excepción es cuando el acento cambia el tiempo: <b>llamo</b> es presente y <b>llamó</b> es pasado. Antes de empezar, puedes repasar con la práctica anterior: <a href="accidentes-del-verbo.html">Los accidentes del verbo (25 preguntas)</a>.</p>
+
+  <section class="card" id="repaso">
+    <h2><span class="n">★</span>Recordemos: los accidentes del verbo</h2>
+    <p class="instr">Un verbo expresa una acción, un estado o un proceso. Los <b>accidentes del verbo</b> son los cambios que tiene un verbo para indicar quién realiza la acción, cuántos la realizan, cuándo sucede y cómo se expresa. Son cuatro: <b>persona, número, tiempo y modo</b>.</p>
+    <div class="repaso">
+      <div class="bloque">
+        <h3>1. Persona: ¿quién realiza la acción?</h3>
+        <div class="tabla-scroll"><table class="mini">
+          <tr><th>Persona</th><th>Pronombres</th><th>Ejemplo</th></tr>
+          <tr><td>Primera</td><td>yo, nosotros</td><td>yo reciclo · nosotros cuidamos</td></tr>
+          <tr><td>Segunda</td><td>tú, ustedes</td><td>tú plantas · ustedes reciclan</td></tr>
+          <tr><td>Tercera</td><td>él, ella, ellos, ellas</td><td>él cuida · ellos contaminan</td></tr>
+        </table></div>
+      </div>
+      <div class="bloque">
+        <h3>2. Número: ¿cuántos realizan la acción?</h3>
+        <div class="tabla-scroll"><table class="mini">
+          <tr><th>Número</th><th>Cuántos</th><th>Ejemplo</th></tr>
+          <tr><td>Singular</td><td>uno solo</td><td>yo reciclo · tú plantas · él cuida</td></tr>
+          <tr><td>Plural</td><td>varios</td><td>nosotros cuidamos · ustedes reciclan · ellos contaminan</td></tr>
+        </table></div>
+      </div>
+      <div class="bloque">
+        <h3>3. Tiempo: ¿cuándo sucede la acción?</h3>
+        <div class="tabla-scroll"><table class="mini">
+          <tr><th>Tiempo</th><th>Cuándo</th><th>Ejemplo</th></tr>
+          <tr><td>Presente</td><td>ahora</td><td>Los estudiantes <b>reciclan</b>.</td></tr>
+          <tr><td>Pasado (pretérito)</td><td>ya sucedió</td><td>Los estudiantes <b>reciclaron</b>.</td></tr>
+          <tr><td>Futuro</td><td>sucederá después</td><td>Los estudiantes <b>reciclarán</b>.</td></tr>
+        </table></div>
+      </div>
+      <div class="bloque">
+        <h3>4. Modo: ¿cómo se expresa la acción?</h3>
+        <div class="tabla-scroll"><table class="mini">
+          <tr><th>Modo</th><th>Expresa</th><th>Ejemplo</th></tr>
+          <tr><td>Indicativo</td><td>hechos reales</td><td>Los árboles <b>producen</b> oxígeno.</td></tr>
+          <tr><td>Subjuntivo</td><td>deseos o dudas (ojalá, quizá, que…)</td><td>Ojalá todos <b>protejan</b> los bosques.</td></tr>
+          <tr><td>Imperativo</td><td>órdenes, pedidos o consejos</td><td><b>¡Cuida</b> los árboles!</td></tr>
+        </table></div>
+      </div>
+      <div class="bloque ancho">
+        <h3>El infinitivo y sus terminaciones</h3>
+        <p>El <b>infinitivo</b> es la forma básica del verbo, sin conjugar. Termina en <b>-ar</b>, <b>-er</b> o <b>-ir</b>, y esa terminación indica su conjugación.</p>
+        <div class="tabla-scroll"><table class="mini">
+          <tr><th>Pronombre</th><th>1.ª conjugación: cant<b>ar</b> (-ar)</th><th>2.ª conjugación: com<b>er</b> (-er)</th><th>3.ª conjugación: viv<b>ir</b> (-ir)</th></tr>
+          <tr><td>yo</td><td>canto</td><td>como</td><td>vivo</td></tr>
+          <tr><td>tú</td><td>cantas</td><td>comes</td><td>vives</td></tr>
+          <tr><td>él / ella</td><td>canta</td><td>come</td><td>vive</td></tr>
+          <tr><td>nosotros</td><td>cantamos</td><td>comemos</td><td>vivimos</td></tr>
+          <tr><td>ustedes</td><td>cantan</td><td>comen</td><td>viven</td></tr>
+          <tr><td>ellos / ellas</td><td>cantan</td><td>comen</td><td>viven</td></tr>
+        </table></div>
+        <p style="margin-top:8px">Truco: para encontrar el infinitivo, piensa «¿qué acción es?». «Perdió» → la acción de <b>perder</b>. «Cuidaremos» → la acción de <b>cuidar</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="sec-1"><h2><span class="n">1</span>El infinitivo y su terminación</h2><p class="instr">Elige o escribe la respuesta.</p><div id="q-1"></div><div class="acciones-sec"><button type="button" class="btn ok" data-sec="1">Revisar esta parte</button><span class="res-sec" data-res="1"></span></div></section>
+
+  <section class="card" id="sec-2"><h2><span class="n">2</span>Persona y número</h2><p class="instr">Fíjate en quién hace la acción (persona) y si es uno o varios (número).</p><div id="q-2"></div><div class="acciones-sec"><button type="button" class="btn ok" data-sec="2">Revisar esta parte</button><span class="res-sec" data-res="2"></span></div></section>
+
+  <section class="card" id="sec-3"><h2><span class="n">3</span>El tiempo del verbo</h2><p class="instr">Presente (ahora), pasado o pretérito (ya sucedió) y futuro (sucederá después).</p><div id="q-3"></div><div class="acciones-sec"><button type="button" class="btn ok" data-sec="3">Revisar esta parte</button><span class="res-sec" data-res="3"></span></div></section>
+
+  <section class="card" id="sec-4"><h2><span class="n">4</span>El modo del verbo</h2><p class="instr">Indicativo (hechos reales), subjuntivo (deseos o dudas) e imperativo (órdenes o consejos).</p><div id="q-4"></div><div class="acciones-sec"><button type="button" class="btn ok" data-sec="4">Revisar esta parte</button><span class="res-sec" data-res="4"></span></div></section>
+
+  <section class="card" id="sec-5"><h2><span class="n">5</span>Completa la oración conjugando el verbo</h2><p class="instr">Conjuga el verbo del paréntesis en el tiempo que se pide. Fíjate también en quién hace la acción.</p><div id="q-5"></div><div class="acciones-sec"><button type="button" class="btn ok" data-sec="5">Revisar esta parte</button><span class="res-sec" data-res="5"></span></div></section>
+
+  <section class="card" id="sec-6"><h2><span class="n">6</span>Tabla de conjugación</h2><p class="instr">Completa la tabla del verbo <b>cantar</b> en presente de indicativo.</p><div id="q-6"></div><div class="acciones-sec"><button type="button" class="btn ok" data-sec="6">Revisar esta parte</button><span class="res-sec" data-res="6"></span></div></section>
+
+  <section class="card" id="sec-7"><h2><span class="n">7</span>Análisis del verbo</h2><p class="instr">Para el verbo subrayado de cada oración, escribe su infinitivo, persona, número, tiempo y modo.</p><div id="q-7"></div><div class="acciones-sec"><button type="button" class="btn ok" data-sec="7">Revisar esta parte</button><span class="res-sec" data-res="7"></span></div></section>
+
+  <section class="card" id="clave">
+    <h2><span class="n">✓</span>Respuestas del taller de Liveworksheets</h2>
+    <p class="instr">Estas son las respuestas del taller «Los accidentes del verbo» de tu profesora, para repasar lo que ya hiciste. Toca para verlas.</p>
+    <details class="clave">
+      <summary>Ver las respuestas del taller</summary>
+      <h3>1. Encierra los verbos e indica número, persona y tiempo</h3>
+      <div class="tabla-scroll"><table class="mini">
+        <tr><th>Oración</th><th>Verbo</th><th>Número</th><th>Persona</th><th>Tiempo</th></tr>
+        <tr><td>Pedro <u>perdió</u> las llaves de su papá.</td><td>perdió</td><td>Singular</td><td>Tercera</td><td>Pasado</td></tr>
+        <tr><td>Nosotros <u>cuidaremos</u> los animales del bosque.</td><td>cuidaremos</td><td>Plural</td><td>Primera</td><td>Futuro</td></tr>
+        <tr><td>Por las tardes <u>jugaremos</u> monopolio.</td><td>jugaremos</td><td>Plural</td><td>Primera</td><td>Futuro</td></tr>
+        <tr><td><u>Llamó</u> por teléfono a sus padres.</td><td>llamó</td><td>Singular</td><td>Tercera</td><td>Pasado</td></tr>
+      </table></div>
+      <h3>2. Marca la respuesta correcta</h3>
+      <ul>
+        <li>a. «Lucero y Esteban <u>juegan</u> en el parque con Esmeralda»: la palabra resaltada es un <b>verbo</b> (c).</li>
+        <li>b. Verbo en singular, primera persona y pasado: <b>«Yo almorcé arroz con pollo ayer»</b> (b).</li>
+        <li>c. «Las niñas responsables presentaron primero la tarea»: <b>plural de la tercera persona</b> (c).</li>
+        <li>d. Verbo en tiempo pasado: <b>«Ninguno fue al cine con Claudia»</b> (b).</li>
+      </ul>
+      <h3>3. Completa las oraciones</h3>
+      <ol>
+        <li>Las palomas <b>vuelan</b> entre los árboles.</li>
+        <li>Ayer mi prima me <b>llamó</b> por teléfono.</li>
+        <li>Todos los días yo me <b>levanto</b> a las 8:30 y <b>tomo</b> un café con leche mientras <b>leo</b> las noticias.</li>
+        <li>Mañana Candela <b>llevará</b> a su perro al veterinario porque la mascota no <b>tiene</b> buen aspecto, <b>está</b> siempre débil.</li>
+        <li>A Marcela le <b>gusta</b> mucho escribir historias. Ayer se <b>pasó</b> dos horas escribiendo el cuento que mañana ella le <b>entregará</b> a su profesora.</li>
+      </ol>
+      <h3>4. Une con líneas las formas personales del verbo</h3>
+      <div class="tabla-scroll"><table class="mini">
+        <tr><th>Forma verbal</th><th>Verbo</th></tr>
+        <tr><td>Segunda persona singular, presente, indicativo</td><td>siembras</td></tr>
+        <tr><td>Tercera persona plural, futuro, indicativo</td><td>recogerán</td></tr>
+        <tr><td>Primera persona singular, futuro, subjuntivo</td><td>cantare</td></tr>
+        <tr><td>Primera persona plural, futuro, indicativo</td><td>protegeremos</td></tr>
+        <tr><td>Tercera persona singular, presente, indicativo</td><td>crece</td></tr>
+      </table></div>
+      <p><b>Ojo:</b> «cantare» es el futuro de subjuntivo, una forma antigua que casi no se usa al hablar. No la confundas con «cantaré», que es el futuro de indicativo (yo cantaré).</p>
+    </details>
+  </section>
+
+  <section class="card final" id="final">
+    <h2 style="justify-content:center">Tu puntaje</h2>
+    <div class="grande" id="grande">– / 40</div>
+    <p class="mensaje" id="mensaje">Pulsa «Revisar todo» cuando termines.</p>
+    <p id="detalle" class="instr"></p>
+    <div class="acciones">
+      <button type="button" class="btn ok" id="btnRevisarTodo2">Revisar todo</button>
+      <button type="button" class="btn principal" id="btnTodo2">Llenar respuestas</button>
+      <button type="button" class="btn sec" id="btnBorrar2">Borrar todo</button>
+      <a class="volver-practica" href="accidentes-del-verbo.html">Ir a la práctica anterior</a>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var NOMBRES = { "1": "Infinitivo y terminación", "2": "Persona y número", "3": "Tiempo", "4": "Modo", "5": "Completar oraciones", "6": "Tabla de conjugación", "7": "Análisis del verbo" };
+  var ITEMS = [];
+  var numero = 0;
+
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function sinAcento(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function base(s) { return String(s || "").toLowerCase().replace(/[.,;:¿?¡!]/g, "").replace(/\s+/g, " ").trim(); }
+  function igual(a, b) { return base(a) === base(b); }
+  function igualSinAcento(a, b) { return sinAcento(base(a)) === sinAcento(base(b)); }
+
+  function nuevoItem(sec) {
+    numero++;
+    var box = el("div", "item");
+    var it = { sec: sec, n: numero, box: box, campos: [] };
+    document.getElementById("q-" + sec).appendChild(box);
+    ITEMS.push(it);
+    return it;
+  }
+  function enunciado(it, partes) {
+    var p = el("div", "enunciado oracion");
+    p.appendChild(el("span", "num", it.n + "."));
+    partes.forEach(function (x) {
+      if (typeof x === "string") p.appendChild(document.createTextNode(x));
+      else p.appendChild(x);
+    });
+    it.box.appendChild(p);
+    return p;
+  }
+  function verbo(t) { return el("span", "verbo", t); }
+
+  /* Campo de texto. conf: {label, ans, acepta:[], estrictos:[], why} */
+  function campoTexto(conf, corto) {
+    var w = el("div", "campo");
+    if (conf.label) w.appendChild(el("span", null, conf.label));
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.autocomplete = "off"; inp.spellcheck = false;
+    inp.setAttribute("autocapitalize", "off");
+    inp.setAttribute("aria-label", conf.label || conf.aria || "Respuesta");
+    if (corto) inp.classList.add("corto");
+    w.appendChild(inp);
+    var fb = el("div", "fb");
+    w.appendChild(fb);
+    var c = { tipo: "texto", wrap: w, inp: inp, fb: fb, ans: conf.ans, acepta: conf.acepta || [conf.ans], estrictos: conf.estrictos || [], why: conf.why || "" };
+    inp.addEventListener("input", function () { limpiar(c); });
+    return c;
+  }
+
+  /* Campo de opciones. conf: {label, opts:[], ans, why} */
+  function campoOpcion(conf, unaCol) {
+    var w = el("div", "campo");
+    if (conf.label) w.appendChild(el("span", null, conf.label));
+    var grid = el("div", "opciones" + (unaCol ? " una-col" : ""));
+    var c = { tipo: "opcion", wrap: w, elegida: null, botones: [], ans: conf.ans, why: conf.why || "" };
+    conf.opts.forEach(function (o, i) {
+      var b = el("button", "opcion", o);
+      b.type = "button";
+      b.addEventListener("click", function () {
+        c.elegida = i;
+        c.botones.forEach(function (x, j) { x.classList.toggle("elegida", j === i); x.classList.remove("correcta", "incorrecta"); x.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+        limpiar(c);
+      });
+      b.setAttribute("aria-pressed", "false");
+      c.botones.push(b);
+      grid.appendChild(b);
+    });
+    w.appendChild(grid);
+    var fb = el("div", "fb");
+    w.appendChild(fb);
+    c.fb = fb;
+    return c;
+  }
+
+  function limpiar(c) {
+    c.wrap.classList.remove("ok", "bad");
+    if (c.inp) c.inp.classList.remove("ok", "bad");
+    c.fb.textContent = "";
+    c.fb.classList.remove("ok", "bad");
+    if (c.tipo === "opcion") c.botones.forEach(function (b) { b.classList.remove("correcta", "incorrecta"); });
+    c.revisado = false;
+    c.bien = false;
+    actualizarItem(c.item);
+    actualizarPuntaje();
+  }
+
+  function revisarCampo(c) {
+    c.wrap.classList.remove("ok", "bad");
+    c.fb.classList.remove("ok", "bad");
+    if (c.inp) c.inp.classList.remove("ok", "bad");
+    var bien = false, nota = "";
+    if (c.tipo === "texto") {
+      var v = c.inp.value;
+      if (!base(v)) {
+        c.wrap.classList.add("bad");
+        c.fb.textContent = "Falta escribir la respuesta. " + c.why + " La respuesta es: " + c.ans + ".";
+      } else {
+        var ex = c.acepta.some(function (a) { return igual(v, a); });
+        var sa = c.acepta.some(function (a) { return igualSinAcento(v, a); });
+        var estrictoMal = !ex && c.estrictos.some(function (a) { return igual(v, a); });
+        if (ex) { bien = true; }
+        else if (sa && !estrictoMal) { bien = true; nota = " Ojo con el acento: se escribe «" + c.ans + "»."; }
+        if (bien) {
+          c.wrap.classList.add("ok");
+          c.fb.textContent = "¡Muy bien! " + c.why + nota;
+        } else {
+          c.wrap.classList.add("bad");
+          c.fb.textContent = (estrictoMal ? "Casi: el acento cambia el tiempo. " : "") + c.why + " La respuesta es: " + c.ans + ".";
+        }
+      }
+    } else {
+      c.botones.forEach(function (b) { b.classList.remove("correcta", "incorrecta"); });
+      if (c.elegida === null) {
+        c.wrap.classList.add("bad");
+        c.fb.textContent = "Falta elegir una respuesta. " + c.why + " La respuesta es: " + c.ans + ".";
+      } else if (c.botones[c.elegida].textContent === c.ans) {
+        bien = true;
+        c.wrap.classList.add("ok");
+        c.botones[c.elegida].classList.add("correcta");
+        c.fb.textContent = "¡Muy bien! " + c.why;
+      } else {
+        c.wrap.classList.add("bad");
+        c.botones[c.elegida].classList.add("incorrecta");
+        c.botones.forEach(function (b) { if (b.textContent === c.ans) b.classList.add("correcta"); });
+        c.fb.textContent = c.why + " La respuesta es: " + c.ans + ".";
+      }
+    }
+    c.fb.classList.add(bien ? "ok" : "bad");
+    if (c.inp) c.inp.classList.add(bien ? "ok" : "bad");
+    c.revisado = true;
+    c.bien = bien;
+    return bien;
+  }
+
+  function actualizarItem(it) {
+    if (!it) return;
+    it.box.classList.remove("ok", "bad");
+    if (it.campos.some(function (c) { return !c.revisado; })) return;
+    it.box.classList.add(it.campos.every(function (c) { return c.bien; }) ? "ok" : "bad");
+  }
+
+  function agregar(it, c) { c.item = it; it.campos.push(c); return c; }
+
+  /* ---------- Constructores de ítems ---------- */
+  function itemOpcion(sec, partes, opts, ans, why) {
+    var it = nuevoItem(sec);
+    enunciado(it, partes);
+    var c = campoOpcion({ opts: opts, ans: ans, why: why }, opts.some(function (o) { return o.length > 38; }));
+    it.box.appendChild(c.wrap);
+    agregar(it, c);
+    return it;
+  }
+  function itemTexto(sec, partes, ans, acepta, why, estrictos) {
+    var it = nuevoItem(sec);
+    enunciado(it, partes);
+    var c = campoTexto({ ans: ans, acepta: acepta, why: why, estrictos: estrictos, aria: "Respuesta " + it.n });
+    it.box.appendChild(c.wrap);
+    agregar(it, c);
+    return it;
+  }
+
+  var PN = ["Primera persona del singular", "Segunda persona del singular", "Tercera persona del singular", "Primera persona del plural", "Segunda persona del plural", "Tercera persona del plural"];
+
+  /* ---------- 1. Infinitivo y terminación ---------- */
+  itemOpcion("1", ["¿Cuál es el infinitivo del verbo «reciclan»?"],
+    ["Reciclaron", "Reciclando", "Reciclar", "Reciclado"], "Reciclar",
+    "«Reciclan» está conjugado. Su forma básica, sin conjugar, es reciclar, que termina en -ar.");
+  itemOpcion("1", ["¿Cuál es el infinitivo del verbo «", verbo("perdió"), "» en «Pedro perdió las llaves de su papá»?"],
+    ["Perdió", "Perder", "Perdido", "Perdía"], "Perder",
+    "Pregunta «¿qué acción es?». Pedro hizo la acción de perder. El infinitivo termina en -er.");
+  itemOpcion("1", ["El infinitivo «contaminar» termina en…"],
+    ["-er", "-ir", "-ando", "-ar"], "-ar",
+    "Contaminar termina en -ar, igual que reciclar, plantar y cuidar. Es de la 1.ª conjugación.");
+  itemOpcion("1", ["¿Cuál de estos infinitivos termina en -ir?"],
+    ["Reciclar", "Plantar", "Reducir", "Proteger"], "Reducir",
+    "Reducir termina en -ir (3.ª conjugación). Reciclar y plantar terminan en -ar; proteger termina en -er.");
+  itemOpcion("1", ["«", verbo("Vivir"), "» pertenece a la…"],
+    ["1.ª conjugación (-ar)", "2.ª conjugación (-er)", "3.ª conjugación (-ir)", "Ninguna conjugación"], "3.ª conjugación (-ir)",
+    "Los infinitivos en -ar son de la 1.ª conjugación, los terminados en -er de la 2.ª y los terminados en -ir de la 3.ª. Vivir termina en -ir.");
+
+  /* ---------- 2. Persona y número ---------- */
+  itemOpcion("2", ["En «yo reciclo», ¿en qué persona y número está el verbo?"],
+    ["Primera persona del plural", "Segunda persona del singular", "Primera persona del singular", "Tercera persona del singular"], "Primera persona del singular",
+    "«Yo» es la primera persona y es una sola persona: singular.");
+  itemOpcion("2", ["En «", verbo("Llamó"), " por teléfono a sus padres», ¿en qué persona y número está el verbo?"],
+    ["Tercera persona del singular", "Tercera persona del plural", "Primera persona del singular", "Segunda persona del plural"], "Tercera persona del singular",
+    "No aparece el pronombre, pero «llamó» es la forma de él o ella: tercera persona y singular.");
+  itemOpcion("2", ["«Nosotros ", verbo("cuidaremos"), " los animales del bosque.» ¿En qué persona y número está el verbo?"],
+    ["Primera persona del singular", "Primera persona del plural", "Segunda persona del plural", "Tercera persona del plural"], "Primera persona del plural",
+    "«Nosotros» es la primera persona y son varias personas: plural.");
+  itemOpcion("2", ["En «ustedes reciclan», ¿en qué persona y número está el verbo?"],
+    ["Segunda persona del singular", "Tercera persona del plural", "Primera persona del plural", "Segunda persona del plural"], "Segunda persona del plural",
+    "En tu lección, ustedes es la segunda persona. Son varias personas, así que es plural.");
+  itemOpcion("2", ["En «Las niñas responsables ", verbo("presentaron"), " primero la tarea», ¿cuál es el número y la persona del verbo?"],
+    ["Singular de la tercera persona.", "Plural de la primera persona.", "Plural de la tercera persona.", "Singular de la segunda persona."], "Plural de la tercera persona.",
+    "«Las niñas» son ellas: tercera persona. Son varias, así que es plural.");
+
+  /* ---------- 3. Tiempo (4) ---------- */
+  itemOpcion("3", ["«Los estudiantes ", verbo("reciclan"), ".» ¿En qué tiempo está el verbo?"],
+    ["Pasado", "Futuro", "Presente", "Infinitivo"], "Presente",
+    "«Reciclan» dice lo que hacen ahora: presente.");
+  itemOpcion("3", ["«Pedro ", verbo("perdió"), " las llaves de su papá.» ¿En qué tiempo está el verbo?"],
+    ["Presente", "Pasado", "Futuro", "Infinitivo"], "Pasado",
+    "«Perdió» ya sucedió: pasado (pretérito).");
+  itemOpcion("3", ["«Por las tardes ", verbo("jugaremos"), " monopolio.» ¿En qué tiempo está el verbo?"],
+    ["Presente", "Pasado", "Infinitivo", "Futuro"], "Futuro",
+    "«Jugaremos» todavía no sucede: sucederá después. Es futuro.");
+  itemOpcion("3", ["Señala la oración que presenta un verbo en tiempo pasado:"],
+    ["Henry venderá su carro azul.", "Ninguno fue al cine con Claudia.", "Los tres son culpables de todo."], "Ninguno fue al cine con Claudia.",
+    "«Fue» ya sucedió: es pasado. «Venderá» es futuro y «son» es presente.");
+
+  /* ---------- 4. Modo ---------- */
+  itemOpcion("4", ["«Los árboles ", verbo("producen"), " oxígeno.» ¿En qué modo está el verbo?"],
+    ["Subjuntivo", "Indicativo", "Imperativo", "Presente"], "Indicativo",
+    "El indicativo expresa hechos reales, y que los árboles producen oxígeno es un hecho real. Presente es el tiempo, no el modo.");
+  itemOpcion("4", ["«Ojalá todos ", verbo("protejan"), " los bosques.» ¿En qué modo está el verbo?"],
+    ["Indicativo", "Imperativo", "Subjuntivo", "Infinitivo"], "Subjuntivo",
+    "El subjuntivo expresa deseos o dudas. «Ojalá» muestra un deseo.");
+  itemOpcion("4", ["«¡", verbo("Cuida"), " los árboles!» ¿En qué modo está el verbo?"],
+    ["Imperativo", "Indicativo", "Subjuntivo", "Pasado"], "Imperativo",
+    "El imperativo expresa órdenes, pedidos o consejos. «¡Cuida!» es una orden.");
+
+  /* ---------- 5. Completa la oración ---------- */
+  function hueco(c) {
+    var s = el("span", "hueco");
+    s.appendChild(c.inp);
+    c.wrap.classList.add("campo-suelto");
+    return s;
+  }
+  function pistas(it, campos) {
+    var d = el("div", "pistas");
+    campos.forEach(function (c) { d.appendChild(c.fb); });
+    it.box.appendChild(d);
+  }
+  (function () {
+    var it = nuevoItem("5");
+    var c = campoTexto({ ans: "vuelan", acepta: ["vuelan"], why: "«Las palomas» son ellas: tercera persona del plural, presente. Volar cambia la o por ue: vuelan.", aria: "volar, presente" });
+    enunciado(it, ["Las palomas (volar, presente) ", hueco(c), " entre los árboles."]);
+    agregar(it, c);
+    pistas(it, [c]);
+  })();
+  (function () {
+    var it = nuevoItem("5");
+    var c = campoTexto({ ans: "llamó", acepta: ["llamó"], estrictos: ["llamo"], why: "«Mi prima» es ella: tercera persona del singular. En pasado, los verbos en -ar llevan tilde: llamó.", aria: "llamar, pasado" });
+    enunciado(it, ["Ayer mi prima me (llamar, pasado) ", hueco(c), " por teléfono."]);
+    agregar(it, c);
+    pistas(it, [c]);
+  })();
+  (function () {
+    var it = nuevoItem("5");
+    var c1 = campoTexto({ ans: "levanto", acepta: ["levanto"], why: "Con «yo», en presente, los verbos en -ar terminan en -o: me levanto.", aria: "levantar, presente" });
+    var c2 = campoTexto({ ans: "tomo", acepta: ["tomo"], why: "Con «yo», en presente: tomo.", aria: "tomar, presente" });
+    enunciado(it, ["Todos los días yo me (levantar, presente) ", hueco(c1), " a las 8:30 y (tomar, presente) ", hueco(c2), " un café con leche."]);
+    agregar(it, c1); agregar(it, c2);
+    pistas(it, [c1, c2]);
+  })();
+  (function () {
+    var it = nuevoItem("5");
+    var c1 = campoTexto({ ans: "llevará", acepta: ["llevará"], estrictos: ["llevara"], why: "«Mañana» indica futuro. «Candela» es ella: llevará, con tilde.", aria: "llevar, futuro" });
+    var c2 = campoTexto({ ans: "tiene", acepta: ["tiene"], why: "La mascota es ella: tercera persona del singular, presente. Tener cambia la e por ie: tiene.", aria: "tener, presente" });
+    var c3 = campoTexto({ ans: "está", acepta: ["está"], estrictos: ["esta"], why: "«Siempre» indica presente. La mascota es ella: está, con tilde.", aria: "estar, presente" });
+    enunciado(it, ["Mañana Candela (llevar, futuro) ", hueco(c1), " a su perro al veterinario porque la mascota no (tener, presente) ", hueco(c2), " buen aspecto, (estar, presente) ", hueco(c3), " siempre débil."]);
+    agregar(it, c1); agregar(it, c2); agregar(it, c3);
+    pistas(it, [c1, c2, c3]);
+  })();
+
+  /* ---------- 6. Tabla de conjugación (6) ---------- */
+  (function () {
+    var filas = [
+      ["yo", "canto", "Con «yo», en presente, los verbos en -ar terminan en -o.", ["yo canto"]],
+      ["tú", "cantas", "Con «tú», en presente, los verbos en -ar terminan en -as.", ["tú cantas"]],
+      ["él / ella", "canta", "Con «él» o «ella», en presente, los verbos en -ar terminan en -a.", ["él canta", "ella canta"]],
+      ["nosotros", "cantamos", "Con «nosotros», en presente, los verbos en -ar terminan en -amos.", ["nosotros cantamos", "nosotras cantamos"]],
+      ["ustedes", "cantan", "Con «ustedes», en presente, los verbos en -ar terminan en -an.", ["ustedes cantan"]],
+      ["ellos / ellas", "cantan", "Con «ellos» o «ellas», en presente, los verbos en -ar terminan en -an.", ["ellos cantan", "ellas cantan"]]
+    ];
+    var it = nuevoItem("6");
+    enunciado(it, ["Verbo ", verbo("cantar"), ", presente de indicativo."]);
+    var t = el("table", "conj");
+    var hr = el("tr"); hr.appendChild(el("th", null, "Pronombre")); hr.appendChild(el("th", null, "cantar")); t.appendChild(hr);
+    filas.forEach(function (f) {
+      var tr = el("tr");
+      tr.appendChild(el("td", "pron", f[0]));
+      var td = el("td");
+      var c = campoTexto({ ans: f[1], acepta: [f[1]].concat(f[3]), why: f[2], aria: f[0] + " (cantar)" });
+      td.appendChild(c.wrap);
+      tr.appendChild(td);
+      t.appendChild(tr);
+      agregar(it, c);
+    });
+    it.box.appendChild(t);
+  })();
+
+  /* ---------- 7. Análisis del verbo ---------- */
+  var PERS = ["Primera", "Segunda", "Tercera"];
+  var NUMS = ["Singular", "Plural"];
+  var TIEMPS = ["Presente", "Pasado", "Futuro"];
+  var MODOS = ["Indicativo", "Subjuntivo", "Imperativo"];
+  function analisis(partes, a) {
+    var it = nuevoItem("7");
+    enunciado(it, partes);
+    var grid = el("div", "analisis");
+    var campos = [
+      campoTexto({ label: "Infinitivo", ans: a.inf, acepta: [a.inf], why: a.wInf }, false),
+      campoOpcion({ label: "Persona", opts: PERS, ans: a.per, why: a.wPer }, true),
+      campoOpcion({ label: "Número", opts: NUMS, ans: a.num, why: a.wNum }, true),
+      campoOpcion({ label: "Tiempo", opts: TIEMPS, ans: a.tie, why: a.wTie }, true),
+      campoOpcion({ label: "Modo", opts: MODOS, ans: a.mod, why: a.wMod }, true)
+    ];
+    campos.forEach(function (c) { grid.appendChild(c.wrap); agregar(it, c); });
+    it.box.appendChild(grid);
+    return it;
+  }
+  analisis(["Pedro ", verbo("perdió"), " las llaves de su papá."], {
+    inf: "perder", wInf: "Pedro hizo la acción de perder.",
+    per: "Tercera", wPer: "Pedro es él: tercera persona.",
+    num: "Singular", wNum: "Pedro es uno solo: singular.",
+    tie: "Pasado", wTie: "«Perdió» ya sucedió: pasado.",
+    mod: "Indicativo", wMod: "Cuenta un hecho real: indicativo."
+  });
+  analisis(["Nosotros ", verbo("cuidaremos"), " los animales del bosque."], {
+    inf: "cuidar", wInf: "La acción es cuidar, que termina en -ar.",
+    per: "Primera", wPer: "«Nosotros» es la primera persona.",
+    num: "Plural", wNum: "«Nosotros» son varias personas: plural.",
+    tie: "Futuro", wTie: "«Cuidaremos» sucederá después: futuro.",
+    mod: "Indicativo", wMod: "Dice algo que se hará de verdad: indicativo."
+  });
+
+  /* ---------- Revisión y puntaje ---------- */
+  var totalCampos = 0;
+  ITEMS.forEach(function (it) { totalCampos += it.campos.length; });
+
+  function revisarSec(sec) {
+    ITEMS.forEach(function (it) {
+      if (sec && it.sec !== sec) return;
+      it.campos.forEach(revisarCampo);
+      actualizarItem(it);
+    });
+    actualizarPuntaje(true);
+  }
+
+  function actualizarPuntaje(mostrarFinal) {
+    var ok = 0, rev = 0;
+    var porSec = {};
+    ITEMS.forEach(function (it) {
+      it.campos.forEach(function (c) {
+        if (c.revisado) rev++;
+        if (c.revisado && c.bien) ok++;
+        var p = porSec[it.sec] || (porSec[it.sec] = { ok: 0, rev: 0, total: 0 });
+        p.total++;
+        if (c.revisado) p.rev++;
+        if (c.revisado && c.bien) p.ok++;
+      });
+    });
+    document.getElementById("puntaje").textContent = rev ? ("Puntaje: " + ok + " / " + totalCampos) : ("Puntaje: – / " + totalCampos);
+    Object.keys(porSec).forEach(function (s) {
+      var e = document.querySelector('[data-res="' + s + '"]');
+      if (e) e.textContent = porSec[s].rev ? ("Bien: " + porSec[s].ok + " de " + porSec[s].total) : "";
+    });
+    var g = document.getElementById("grande"), m = document.getElementById("mensaje"), d = document.getElementById("detalle");
+    if (!rev) {
+      g.textContent = "– / " + totalCampos;
+      m.textContent = "Pulsa «Revisar todo» cuando termines.";
+      d.textContent = "";
+      return;
+    }
+    g.textContent = ok + " / " + totalCampos;
+    if (rev < totalCampos && !mostrarFinal) {
+      m.textContent = "Llevas " + rev + " respuestas revisadas de " + totalCampos + ".";
+    } else if (ok === totalCampos) {
+      m.textContent = "¡Excelente! ¡Puntaje perfecto!";
+    } else if (ok >= totalCampos * 0.8) {
+      m.textContent = "¡Muy bien!";
+    } else if (ok >= totalCampos * 0.6) {
+      m.textContent = "¡Buen esfuerzo! Repasa las que salieron en rojo.";
+    } else {
+      m.textContent = "¡Sigue practicando! Lee el repaso de arriba y vuelve a intentarlo.";
+    }
+    d.textContent = Object.keys(porSec).filter(function (s) { return porSec[s].rev; }).map(function (s) {
+      return s + ". " + NOMBRES[s] + ": " + porSec[s].ok + " / " + porSec[s].total;
+    }).join("  ·  ");
+  }
+
+  function llenarTodo() {
+    ITEMS.forEach(function (it) {
+      it.campos.forEach(function (c) {
+        if (c.tipo === "texto") c.inp.value = c.ans;
+        else {
+          c.botones.forEach(function (b, j) {
+            var es = b.textContent === c.ans;
+            if (es) c.elegida = j;
+            b.classList.toggle("elegida", es);
+            b.setAttribute("aria-pressed", es ? "true" : "false");
+          });
+        }
+        revisarCampo(c);
+      });
+      actualizarItem(it);
+    });
+    actualizarPuntaje(true);
+    document.getElementById("sec-1").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function borrarTodo() {
+    ITEMS.forEach(function (it) {
+      it.campos.forEach(function (c) {
+        if (c.tipo === "texto") c.inp.value = "";
+        else { c.elegida = null; c.botones.forEach(function (b) { b.classList.remove("elegida"); b.setAttribute("aria-pressed", "false"); }); }
+        c.wrap.classList.remove("ok", "bad");
+        if (c.inp) c.inp.classList.remove("ok", "bad");
+        c.fb.textContent = "";
+        c.fb.classList.remove("ok", "bad");
+        if (c.tipo === "opcion") c.botones.forEach(function (b) { b.classList.remove("correcta", "incorrecta"); });
+        c.revisado = false; c.bien = false;
+      });
+      it.box.classList.remove("ok", "bad");
+    });
+    actualizarPuntaje();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll(".btn.ok[data-sec]").forEach(function (b) {
+    b.addEventListener("click", function () { revisarSec(b.getAttribute("data-sec")); });
+  });
+  ["btnRevisarTodo", "btnRevisarTodo2"].forEach(function (id) {
+    document.getElementById(id).addEventListener("click", function () {
+      revisarSec(null);
+      document.getElementById("final").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  ["btnTodo", "btnTodo2"].forEach(function (id) { document.getElementById(id).addEventListener("click", llenarTodo); });
+  ["btnBorrar", "btnBorrar2"].forEach(function (id) { document.getElementById(id).addEventListener("click", borrarTodo); });
+  actualizarPuntaje();
+})();
+</script>
+</body>
+</html>

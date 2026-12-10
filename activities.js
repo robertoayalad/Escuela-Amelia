@@ -76,6 +76,7 @@ window.ESCUELA_ACTIVITIES = [
     activities: [
       { title: "Los accidentes del verbo", href: "lenguaje/accidentes-del-verbo.html", detail: "Persona, número, tiempo, modo e infinitivo" },
       { title: "Los accidentes del verbo", href: "https://www.liveworksheets.com/es/c?a=s&t=63gcdyukq1z&sr=n&l=lm&i=ofoutst&r=mg&f=dzdxuuds&ms=uz&cd=p10bknixct7glavjejxzpzvbngnmxxnpxg&mw=hs", detail: "Taller de Liveworksheets: verbos, persona, número y tiempo. Al terminar, toma captura del puntaje" },
+      { title: "Práctica completa: accidentes del verbo y conjugación", href: "lenguaje/practica-accidentes-verbo.html", detail: "Lección del jueves 10/12: repaso, infinitivo -ar, -er, -ir y conjugación. 40 respuestas, con Revisar y Llenar respuestas" },
     ],
   },
   {
