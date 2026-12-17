@@ -65,6 +65,7 @@ window.ESCUELA_ACTIVITIES = [
     shadow: "#003a70",
     activities: [
       { title: "Les activités pour chaque saison", href: "frances/saisons-fiche.html", detail: "Ficha del 25/11: estaciones, actividades y verbos reflexivos, con Revisar" },
+      { title: "Fiche de Remédiation", href: "frances/fiche-remediation.html", detail: "El verbo pouvoir al presente, asociar actividades y ordenar frases, con Revisar y Mostrar todas las respuestas" },
     ],
   },
   {

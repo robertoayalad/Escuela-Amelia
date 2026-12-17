@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241848">
+  <title>Fiche de Remédiation — Prácticas Amelita</title>
+  <link rel="icon" href="../icons/favicon-32.png" type="image/png" sizes="32x32">
+  <style>
+    :root {
+      --ink: #2a2118;
+      --muted: #6a5340;
+      --paper: #f3e6c4;
+      --night: #241848;
+      --gold: #e2b340;
+      --cream: #fff8e8;
+      --ok: #1f7a45;
+      --ok-bg: #effaf2;
+      --ok-bd: #29a45c;
+      --bad: #a33030;
+      --bad-bg: #fff3f3;
+      --bad-bd: #df5555;
+      --blue: #0055a4;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 20px;
+      line-height: 1.45;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(90, 58, 20, 0.07) 0.7px, transparent 0.8px);
+      background-size: 8px 8px;
+    }
+    .portal-volver {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 20px 0;
+      font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, "Liberation Serif", "Times New Roman", serif;
+    }
+    .portal-volver a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 14px 6px 10px;
+      color: #3a2712;
+      background: #f6e6c2;
+      border: 2px solid #e2b340;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 17px;
+      box-shadow: 2px 2px 0 #e2b340;
+    }
+    .portal-volver a:focus-visible { outline: 3px solid #241848; outline-offset: 3px; }
+    .wrap { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 8px 0 56px; }
+    header.cab {
+      text-align: center;
+      color: var(--cream);
+      background: linear-gradient(180deg, #3a2a6e 0%, #241848 72%, #1a1338 100%);
+      border: 3px solid var(--gold);
+      border-radius: 28px;
+      box-shadow: 6px 6px 0 #1a1338;
+      padding: 28px 24px 26px;
+      margin: 12px 0 18px;
+    }
+    header.cab h1 {
+      margin: 0;
+      font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, "Liberation Serif", serif;
+      font-size: clamp(1.9rem, 5vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--cream);
+      text-shadow: 0 2px 0 rgba(10, 6, 24, 0.5);
+    }
+    header.cab p { margin: 10px 0 0; color: #f3e6c8; font-size: 1.1rem; }
+    .barra {
+      position: sticky;
+      top: 0;
+      z-index: 8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      background: #fff8ea;
+      border: 3px solid var(--night);
+      border-radius: 18px;
+      padding: 12px;
+      margin: 0 0 20px;
+      box-shadow: 4px 4px 0 #1a1338;
+    }
+    .barra .puntaje, .final .puntaje { font-weight: 700; font-size: 1.15rem; color: var(--night); flex: 1 1 140px; text-align: center; }
+    .btn {
+      font: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 18px;
+      min-height: 50px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn.principal { background: var(--night); color: var(--cream); border-color: var(--gold); box-shadow: 3px 3px 0 #c8922a; }
+    .btn.principal:hover, .btn.principal:active { background: #3a2a6e; }
+    .btn.ok { background: #2e7d4f; color: #fff; }
+    .btn.ok:hover, .btn.ok:active { background: #256843; }
+    .btn.sec { background: #efe5d8; color: var(--ink); font-weight: 600; }
+    .btn:focus-visible { outline: 3px solid var(--night); outline-offset: 3px; }
+    .aviso {
+      background: #fff6df;
+      border: 2px solid #c8922a;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin: 0 0 20px;
+    }
+    .card {
+      background: #fff;
+      border: 3px solid var(--blue);
+      border-radius: 22px;
+      padding: 20px;
+      margin: 0 0 22px;
+      box-shadow: 5px 5px 0 #153a6b;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      color: var(--blue);
+      font-family: Palatino, "Palatino Linotype", Georgia, "Liberation Serif", serif;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card h2 .n {
+      display: inline-flex;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-size: 19px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .instr { color: var(--muted); margin: 0 0 14px; font-size: 18px; }
+    details.foto { margin: 0 0 20px; }
+    details.foto summary { cursor: pointer; font-weight: 700; color: var(--blue); font-size: 18px; padding: 6px 0; }
+    details.foto img { display: block; width: 100%; max-width: 720px; height: auto; margin: 10px auto 0; border: 2px solid #d8c6b0; border-radius: 14px; }
+    .nota-hoja {
+      background: #e8f1fa;
+      border-left: 6px solid var(--blue);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 0 0 16px;
+      font-size: 18px;
+    }
+    table.conj {
+      border-collapse: collapse;
+      margin: 0 0 18px;
+      font-size: 21px;
+      background: #fffdf9;
+    }
+    table.conj caption { text-align: left; font-weight: 700; color: var(--blue); margin-bottom: 6px; }
+    table.conj td { border: 2px solid #d8c6b0; padding: 6px 16px; }
+    table.conj td.v { font-weight: 700; color: var(--blue); }
+    .item {
+      border: 2px solid #ecdcc8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 0 0 12px;
+      background: #fffdf9;
+    }
+    .item.ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+    .item.bad { border-color: var(--bad-bd); background: var(--bad-bg); }
+    .frase { font-size: 22px; line-height: 1.8; }
+    .frase .num { font-weight: 700; color: var(--blue); margin-right: 6px; }
+    input.hueco {
+      font: inherit;
+      font-size: 22px;
+      font-weight: 700;
+      width: 130px;
+      text-align: center;
+      padding: 4px 8px;
+      margin: 0 4px;
+      border: none;
+      border-bottom: 3px solid var(--blue);
+      border-radius: 8px 8px 0 0;
+      color: #0b3a78;
+      background: #eef4fb;
+    }
+    .item.ok input.hueco { background: #d9f3e1; border-bottom-color: var(--ok-bd); }
+    .item.bad input.hueco { background: #ffe0e0; border-bottom-color: var(--bad-bd); }
+    input:focus-visible, select:focus-visible { outline: 3px solid var(--night); outline-offset: 2px; }
+    .omitida { color: var(--muted); font-size: 17px; font-style: italic; margin: -4px 0 12px 4px; }
+    .asocia { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    .lista-letras { margin: 0; padding: 0; list-style: none; }
+    .lista-letras li { border: 2px solid #d8c6b0; border-radius: 12px; padding: 8px 12px; margin: 0 0 8px; background: #fffdf9; font-size: 20px; }
+    .lista-letras li b { color: var(--blue); margin-right: 6px; }
+    .titulo-lista { font-weight: 700; margin: 0 0 8px; color: var(--blue); }
+    .fila-asocia { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .fila-asocia .txt { font-size: 21px; }
+    .fila-asocia .txt b { color: var(--blue); margin-right: 6px; }
+    select {
+      font: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      min-width: 90px;
+      padding: 8px 10px;
+      border: 2px solid #d8c6b0;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .item.ok select { border-color: var(--ok-bd); background: #d9f3e1; }
+    .item.bad select { border-color: var(--bad-bd); background: #ffe0e0; }
+    .palabras { color: var(--muted); font-size: 19px; margin: 0 0 10px; }
+    .palabras span { display: inline-block; }
+    .fichas { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; margin: 0 0 10px; }
+    .ficha-palabra {
+      font: inherit;
+      font-size: 21px;
+      font-weight: 700;
+      padding: 8px 14px;
+      min-height: 48px;
+      border: 2px solid var(--blue);
+      border-radius: 12px;
+      background: #e8f1fa;
+      color: #0b3a78;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .ficha-palabra.usada { visibility: hidden; }
+    .respuesta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      min-height: 60px;
+      padding: 6px 10px;
+      border-bottom: 3px solid var(--blue);
+      background: #f7faff;
+      border-radius: 10px 10px 0 0;
+      margin: 0 0 10px;
+    }
+    .respuesta:empty::before, .respuesta.vacia::before { content: "Toca aquí las palabras en orden"; color: #8a7a68; font-size: 18px; }
+    .respuesta .ficha-palabra { background: #fff; }
+    .item.ok .respuesta { border-bottom-color: var(--ok-bd); background: #d9f3e1; }
+    .item.bad .respuesta { border-bottom-color: var(--bad-bd); background: #ffe0e0; }
+    .mini-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn.mini { font-size: 16px; min-height: 42px; padding: 8px 14px; }
+    .btn.oir { background: #e8f1fa; color: #0b3a78; border-color: var(--blue); font-weight: 600; }
+    .oir-linea { display: inline-flex; align-items: center; gap: 6px; }
+    .play {
+      font: inherit;
+      font-size: 18px;
+      line-height: 1;
+      min-width: 44px;
+      min-height: 40px;
+      border: 2px solid var(--blue);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--blue);
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+    .play::before { content: "\25B6"; }
+    .play .t { font-size: 15px; margin-left: 4px; font-weight: 700; }
+    .fb { display: none; margin: 8px 0 0; font-size: 17px; }
+    .item.ok .fb, .item.bad .fb { display: block; }
+    .item.ok .fb { color: var(--ok); font-weight: 600; }
+    .item.bad .fb { color: var(--bad); font-weight: 600; }
+    .acciones-sec { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .final { text-align: center; padding: 8px 0 0; }
+    .final .acciones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    @media (max-width: 640px) {
+      body { font-size: 18px; }
+      .wrap { width: min(920px, calc(100% - 20px)); }
+      .card { padding: 14px; }
+      .asocia { grid-template-columns: 1fr; }
+      .frase, input.hueco { font-size: 20px; }
+      .barra { position: static; }
+    }
+  </style>
+</head>
+<body>
+<nav class="portal-volver" aria-label="Inicio"><a href="../index.html">← Volver al inicio</a></nav>
+<div class="wrap">
+  <header class="cab">
+    <h1>Fiche de Remédiation</h1>
+    <p>Ficha de francés: el verbo pouvoir, actividades de las estaciones y ordenar frases. Completa y pulsa Revisar en cada parte.</p>
+  </header>
+
+  <div class="barra">
+    <button type="button" class="btn principal" id="btnTodo">Mostrar todas las respuestas</button>
+    <button type="button" class="btn sec" id="btnBorrar">Borrar todo</button>
+    <div class="puntaje" id="puntaje">Puntaje: –</div>
+  </div>
+
+  <p class="aviso">Si te falta un acento o el punto final, igual cuenta como bien, pero te mostramos la escritura correcta. Con el botón ▶ puedes escuchar cada frase en francés, despacio.</p>
+
+  <details class="foto">
+    <summary>Ver la foto de la ficha original</summary>
+    <img src="img/fiche-remediation.jpg" alt="Foto de la Fiche de Remédiation de francés">
+  </details>
+
+  <section class="card" id="sec-1">
+    <h2><span class="n">1</span>Conjugue le verbe pouvoir au présent</h2>
+    <p class="nota-hoja">En la hoja dice «Conjugue le verbe <i>aller</i> au présent», pero en los espacios va el verbo <b>pouvoir</b>: <i>tu peux aller</i>, <i>un enfant peut jouer</i>. La parte 3 de la ficha también usa <i>peux</i> y <i>peut</i>.</p>
+    <table class="conj">
+      <caption>Le verbe pouvoir au présent</caption>
+      <tr><td>je</td><td class="v">peux</td></tr>
+      <tr><td>tu</td><td class="v">peux</td></tr>
+      <tr><td>il / elle / on</td><td class="v">peut</td></tr>
+      <tr><td>nous</td><td class="v">pouvons</td></tr>
+      <tr><td>vous</td><td class="v">pouvez</td></tr>
+      <tr><td>ils / elles</td><td class="v">peuvent</td></tr>
+    </table>
+    <p class="instr">Escribe <i>peux</i> o <i>peut</i> según quién hace la acción. Con <i>tu</i> se dice <b>peux</b>; con <i>il</i>, <i>elle</i> o un nombre (un enfant, mon chien, Léa) se dice <b>peut</b>.</p>
+    <div id="q-1"></div>
+    <div class="acciones-sec"><button type="button" class="btn ok" data-sec="1">Revisar esta parte</button></div>
+  </section>
+
+  <section class="card" id="sec-2">
+    <h2><span class="n">2</span>Associe une phrase avec la liste ci-contre</h2>
+    <p class="instr">Elige en cada lista desplegable la letra (A, B, C, D o E) que va con cada actividad. Piensa en qué estación o lugar pasa cada cosa.</p>
+    <div class="asocia">
+      <div id="q-2"></div>
+      <div>
+        <p class="titulo-lista">Liste ci-contre</p>
+        <ul class="lista-letras">
+          <li><b>A.</b> Le sable, le soleil et le parasol</li>
+          <li><b>B.</b> L'herbe verte et les arbres derrière la maison</li>
+          <li><b>C.</b> Les flocons blancs, les gants et le bonnet</li>
+          <li><b>D.</b> Les vagues et l'eau salée en été</li>
+          <li><b>E.</b> Le printemps, le parc et les papillons</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acciones-sec"><button type="button" class="btn ok" data-sec="2">Revisar esta parte</button></div>
+  </section>
+
+  <section class="card" id="sec-3">
+    <h2><span class="n">3</span>Mets en ordre les phrases</h2>
+    <p class="instr">Toca las palabras en el orden correcto para formar la frase. Empieza por la palabra que tiene mayúscula (<i>Tu</i>, <i>Il</i>, <i>Je</i>, <i>Elle</i>), sigue con <i>peux</i> o <i>peut</i>, luego el verbo y al final el lugar. Si te equivocas, toca una palabra de la frase para devolverla.</p>
+    <div id="q-3"></div>
+    <div class="acciones-sec"><button type="button" class="btn ok" data-sec="3">Revisar esta parte</button></div>
+  </section>
+
+  <section class="card final">
+    <div class="acciones">
+      <button type="button" class="btn principal" id="btnTodo2">Mostrar todas las respuestas</button>
+      <button type="button" class="btn sec" id="btnBorrar2">Borrar todo</button>
+    </div>
+    <p class="puntaje" id="puntaje2" style="margin:16px 0 0"></p>
+  </section>
+</div>
+<script>
+(function () {
+  function endDot(s) { return /[.!?]$/.test(s) ? "" : "."; }
+  var ITEMS = [];
+
+  function el(t, c, x) {
+    var e = document.createElement(t);
+    if (c) e.className = c;
+    if (x != null) e.textContent = x;
+    return e;
+  }
+  function norm(s) {
+    s = String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+    s = s.replace(/[’‘`]/g, "'");
+    s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    s = s.replace(/[.!,;:¿?]/g, "");
+    return s.trim();
+  }
+  function clearMark(it) {
+    it.box.classList.remove("ok", "bad");
+    it.fb.textContent = "";
+  }
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "fr-FR";
+      u.rate = 0.8;
+      var vs = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++) {
+        if (/^fr(-|_)FR/i.test(vs[i].lang)) { u.voice = vs[i]; break; }
+      }
+      if (!u.voice) {
+        for (var j = 0; j < vs.length; j++) {
+          if (/^fr/i.test(vs[j].lang)) { u.voice = vs[j]; break; }
+        }
+      }
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function playBtn(text) {
+    var b = el("button", "play");
+    b.type = "button";
+    b.title = "Escuchar en francés";
+    b.setAttribute("aria-label", "Escuchar en francés: " + text);
+    b.appendChild(el("span", "t", "Escuchar"));
+    b.addEventListener("click", function () { speak(text); });
+    return b;
+  }
+  function newBox() {
+    var box = el("div", "item");
+    var fb = el("div", "fb");
+    return { box: box, fb: fb };
+  }
+
+  /* ---------- Parte 1: huecos ---------- */
+  function addGap(sec, conf) {
+    var b = newBox();
+    var p = el("div", "frase");
+    p.appendChild(el("span", "num", conf.num + "."));
+    p.appendChild(document.createTextNode(conf.before));
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.className = "hueco";
+    inp.autocomplete = "off";
+    inp.spellcheck = false;
+    inp.setAttribute("aria-label", "Frase " + conf.num + ": " + conf.before + "… " + conf.after);
+    inp.addEventListener("input", function () { clearMark(it); });
+    p.appendChild(inp);
+    p.appendChild(document.createTextNode(" " + conf.after + " "));
+    p.appendChild(playBtn(conf.say));
+    b.box.appendChild(p);
+    b.box.appendChild(b.fb);
+    var it = { sec: sec, kind: "gap", box: b.box, fb: b.fb, inp: inp, official: conf.official, whyOk: conf.whyOk, whyBad: conf.whyBad };
+    document.getElementById("q-" + sec).appendChild(b.box);
+    ITEMS.push(it);
+    if (conf.afterNote) {
+      var n = el("p", "omitida", conf.afterNote);
+      document.getElementById("q-" + sec).appendChild(n);
+    }
+  }
+
+  /* ---------- Parte 2: listas desplegables ---------- */
+  function addSelect(sec, conf) {
+    var b = newBox();
+    var row = el("div", "fila-asocia");
+    var t = el("span", "txt");
+    t.appendChild(el("b", null, conf.num + "."));
+    t.appendChild(document.createTextNode(conf.text));
+    row.appendChild(t);
+    var sel = document.createElement("select");
+    sel.setAttribute("aria-label", conf.num + ". " + conf.text);
+    ["", "A", "B", "C", "D", "E"].forEach(function (v) {
+      var o = document.createElement("option");
+      o.value = v;
+      o.textContent = v ? v : "—";
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", function () { clearMark(it); });
+    row.appendChild(sel);
+    row.appendChild(playBtn(conf.say));
+    b.box.appendChild(row);
+    b.box.appendChild(b.fb);
+    var it = { sec: sec, kind: "select", box: b.box, fb: b.fb, sel: sel, official: conf.official, whyOk: conf.whyOk, whyBad: conf.whyBad };
+    document.getElementById("q-" + sec).appendChild(b.box);
+    ITEMS.push(it);
+  }
+
+  /* ---------- Parte 3: fichas de palabras ---------- */
+  function addOrder(sec, conf) {
+    var b = newBox();
+    var head = el("p", "palabras");
+    head.appendChild(el("span", "num", conf.num + ". "));
+    head.appendChild(document.createTextNode(conf.words.join(" / ") + " / ."));
+    b.box.appendChild(head);
+    var answer = el("div", "respuesta vacia");
+    answer.setAttribute("aria-label", "Tu frase " + conf.num);
+    b.box.appendChild(answer);
+    var bank = el("div", "fichas");
+    b.box.appendChild(bank);
+    var chosen = [];
+    var tiles = [];
+
+    function render() {
+      answer.innerHTML = "";
+      answer.classList.toggle("vacia", chosen.length === 0);
+      chosen.forEach(function (idx) {
+        var t = el("button", "ficha-palabra", conf.words[idx]);
+        t.type = "button";
+        t.title = "Toca para devolver esta palabra";
+        t.addEventListener("click", function () {
+          chosen = chosen.filter(function (k) { return k !== idx; });
+          tiles[idx].classList.remove("usada");
+          clearMark(it);
+          render();
+        });
+        answer.appendChild(t);
+      });
+    }
+    conf.words.forEach(function (w, idx) {
+      var t = el("button", "ficha-palabra", w);
+      t.type = "button";
+      t.addEventListener("click", function () {
+        if (chosen.indexOf(idx) !== -1) return;
+        chosen.push(idx);
+        t.classList.add("usada");
+        clearMark(it);
+        render();
+      });
+      tiles.push(t);
+      bank.appendChild(t);
+    });
+    var acts = el("div", "mini-acciones");
+    var reset = el("button", "btn sec mini", "Volver a empezar");
+    reset.type = "button";
+    reset.addEventListener("click", function () {
+      chosen = [];
+      tiles.forEach(function (t) { t.classList.remove("usada"); });
+      clearMark(it);
+      render();
+    });
+    acts.appendChild(reset);
+    acts.appendChild(playBtn(conf.official));
+    b.box.appendChild(acts);
+    b.box.appendChild(b.fb);
+    var it = {
+      sec: sec, kind: "order", box: b.box, fb: b.fb, official: conf.official, whyOk: conf.whyOk, whyBad: conf.whyBad,
+      getValue: function () { return chosen.map(function (i) { return conf.words[i]; }).join(" "); },
+      fill: function () {
+        chosen = [];
+        tiles.forEach(function (t) { t.classList.remove("usada"); });
+        var rest = norm(conf.official);
+        while (rest) {
+          var best = -1;
+          for (var i = 0; i < conf.words.length; i++) {
+            if (chosen.indexOf(i) !== -1) continue;
+            var w = norm(conf.words[i]);
+            if ((rest === w || rest.indexOf(w + " ") === 0) && (best < 0 || w.length > norm(conf.words[best]).length)) best = i;
+          }
+          if (best < 0) break;
+          chosen.push(best);
+          tiles[best].classList.add("usada");
+          rest = rest.slice(norm(conf.words[best]).length).replace(/^\s+/, "");
+        }
+        render();
+      },
+      reset: function () { chosen = []; tiles.forEach(function (t) { t.classList.remove("usada"); }); render(); }
+    };
+    render();
+    document.getElementById("q-" + sec).appendChild(b.box);
+    ITEMS.push(it);
+  }
+
+  /* ---------- Revisión ---------- */
+  function reviewOne(it) {
+    clearMark(it);
+    var val, empty;
+    if (it.kind === "gap") { val = it.inp.value; empty = !norm(val); }
+    else if (it.kind === "select") { val = it.sel.value; empty = !val; }
+    else { val = it.getValue(); empty = !norm(val); }
+    if (empty) {
+      it.box.classList.add("bad");
+      it.fb.textContent = (it.kind === "select" ? "Falta elegir una letra. " : "Falta completar. ") + it.whyBad + " La respuesta es: " + it.official + endDot(it.official);
+      return false;
+    }
+    if (norm(val) === norm(it.official)) {
+      it.box.classList.add("ok");
+      var msg = "Bien. " + it.whyOk;
+      if (it.kind === "gap" && String(val).trim().toLowerCase() !== it.official && String(val).trim() !== it.official) {
+        msg += " Escríbelo en minúscula: " + it.official + ".";
+      }
+      it.fb.textContent = msg;
+      return true;
+    }
+    it.box.classList.add("bad");
+    it.fb.textContent = "Todavía no. " + it.whyBad + " La respuesta es: " + it.official + endDot(it.official);
+    return false;
+  }
+
+  function reviewSec(sec) {
+    ITEMS.forEach(function (it) { if (it.sec === sec) reviewOne(it); });
+    updateScore();
+  }
+
+  function updateScore() {
+    var ok = 0, done = 0;
+    ITEMS.forEach(function (it) {
+      if (it.box.classList.contains("ok")) { ok++; done++; }
+      else if (it.box.classList.contains("bad")) done++;
+    });
+    var txt = done ? ("Puntaje: " + ok + " / " + ITEMS.length) : ("Puntaje: – / " + ITEMS.length);
+    document.getElementById("puntaje").textContent = txt;
+    document.getElementById("puntaje2").textContent = done ? txt : "";
+  }
+
+  function fillAll() {
+    ITEMS.forEach(function (it) {
+      if (it.kind === "gap") it.inp.value = it.official;
+      else if (it.kind === "select") it.sel.value = it.official;
+      else it.fill();
+      clearMark(it);
+      it.box.classList.add("ok");
+      it.fb.textContent = "Respuesta correcta: " + it.official + (it.kind === "order" ? " " : ". ") + it.whyOk;
+    });
+    updateScore();
+    document.getElementById("sec-1").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function clearAll() {
+    ITEMS.forEach(function (it) {
+      if (it.kind === "gap") it.inp.value = "";
+      else if (it.kind === "select") it.sel.value = "";
+      else it.reset();
+      clearMark(it);
+    });
+    updateScore();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---------- Contenido ---------- */
+  addGap("1", { num: 1, before: "En été, tu", after: "aller à la plage avec tes amis.", official: "peux", say: "En été, tu peux aller à la plage avec tes amis.",
+    whyOk: "El sujeto es tu, y con tu se dice peux: tu peux aller.", whyBad: "Mira quién hace la acción: es tu. Con tu se escribe peux, con x.",
+    afterNote: "La frase 2 de la hoja está en blanco, por eso no aparece aquí." });
+  addGap("1", { num: 3, before: "En hiver, un enfant", after: "jouer avec la neige dans la montagne.", official: "peut", say: "En hiver, un enfant peut jouer avec la neige dans la montagne.",
+    whyOk: "Un enfant es como il, y con il se dice peut: un enfant peut jouer.", whyBad: "Un enfant es una sola persona, como il o elle. Con il o elle se escribe peut, con t." });
+  addGap("1", { num: 4, before: "Au printemps, tu", after: "cueillir des fleurs dans le champ.", official: "peux", say: "Au printemps, tu peux cueillir des fleurs dans le champ.",
+    whyOk: "El sujeto es tu, y con tu se dice peux: tu peux cueillir.", whyBad: "El sujeto es tu. Con tu se escribe peux, con x." });
+  addGap("1", { num: 5, before: "Mon chien", after: "courir dans le jardin toute la journée.", official: "peut", say: "Mon chien peut courir dans le jardin toute la journée.",
+    whyOk: "Mon chien es como il, y con il se dice peut: mon chien peut courir.", whyBad: "Mon chien es como il. Con il se escribe peut, con t." });
+  addGap("1", { num: 6, before: "En vacances, tu", after: "nager dans la mer si l'eau n'est pas trop froide.", official: "peux", say: "En vacances, tu peux nager dans la mer si l'eau n'est pas trop froide.",
+    whyOk: "El sujeto es tu, y con tu se dice peux: tu peux nager.", whyBad: "El sujeto es tu. Con tu se escribe peux, con x." });
+  addGap("1", { num: 7, before: "Léa", after: "aller à la plage le samedi avec ses parents.", official: "peut", say: "Léa peut aller à la plage le samedi avec ses parents.",
+    whyOk: "Léa es como elle, y con elle se dice peut: Léa peut aller.", whyBad: "Léa es una niña, como elle. Con elle se escribe peut, con t." });
+
+  addSelect("2", { num: 1, text: "jouer avec la neige", official: "C", say: "jouer avec la neige",
+    whyOk: "Jugar con la nieve va con los copos blancos, los guantes y el gorro (l'hiver).", whyBad: "Jouer avec la neige: piensa en el invierno, los copos blancos, los guantes y el gorro." });
+  addSelect("2", { num: 2, text: "cueillir des fleurs", official: "E", say: "cueillir des fleurs",
+    whyOk: "Recoger flores va con la primavera, el parque y las mariposas.", whyBad: "Cueillir des fleurs: piensa en el printemps, el parque y las mariposas." });
+  addSelect("2", { num: 3, text: "aller à la plage", official: "A", say: "aller à la plage",
+    whyOk: "Ir a la playa va con la arena, el sol y la sombrilla.", whyBad: "Aller à la plage: piensa en la arena (le sable), el sol y la sombrilla (le parasol)." });
+  addSelect("2", { num: 4, text: "courir dans le jardin", official: "B", say: "courir dans le jardin",
+    whyOk: "Correr en el jardín va con la hierba verde y los árboles detrás de la casa.", whyBad: "Courir dans le jardin: piensa en la hierba verde y los árboles detrás de la casa." });
+  addSelect("2", { num: 5, text: "nager dans la mer", official: "D", say: "nager dans la mer",
+    whyOk: "Nadar en el mar va con las olas y el agua salada en verano.", whyBad: "Nager dans la mer: piensa en las olas (les vagues) y el agua salada (l'eau salée)." });
+
+  addOrder("3", { num: 1, words: ["la plage", "à", "peux", "Tu", "aller"], official: "Tu peux aller à la plage.",
+    whyOk: "Tu peux aller à la plage: Tú puedes ir a la playa.", whyBad: "Empieza por Tu, luego peux, luego aller y al final à la plage." });
+  addOrder("3", { num: 2, words: ["dans", "peut", "Il", "jardin", "courir", "le"], official: "Il peut courir dans le jardin.",
+    whyOk: "Il peut courir dans le jardin: Él puede correr en el jardín. Recuerda: dans le jardin.", whyBad: "Empieza por Il, luego peut, luego courir y al final dans le jardin (dans + le + jardin)." });
+  addOrder("3", { num: 3, words: ["fleurs", "des", "cueillir", "peux", "Je"], official: "Je peux cueillir des fleurs.",
+    whyOk: "Je peux cueillir des fleurs: Yo puedo recoger flores. Recuerda: des fleurs.", whyBad: "Empieza por Je, luego peux, luego cueillir y al final des fleurs." });
+  addOrder("3", { num: 4, words: ["la", "avec", "neige", "Elle", "jouer", "peut"], official: "Elle peut jouer avec la neige.",
+    whyOk: "Elle peut jouer avec la neige: Ella puede jugar con la nieve. Recuerda: avec la neige.", whyBad: "Empieza por Elle, luego peut, luego jouer y al final avec la neige." });
+
+  document.querySelectorAll(".btn.ok[data-sec]").forEach(function (b) {
+    b.addEventListener("click", function () { reviewSec(b.getAttribute("data-sec")); });
+  });
+  document.getElementById("btnTodo").addEventListener("click", fillAll);
+  document.getElementById("btnTodo2").addEventListener("click", fillAll);
+  document.getElementById("btnBorrar").addEventListener("click", clearAll);
+  document.getElementById("btnBorrar2").addEventListener("click", clearAll);
+  if ("speechSynthesis" in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
+  updateScore();
+})();
+</script>
+</body>
+</html>
