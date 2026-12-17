@@ -197,6 +197,12 @@
     .item.ok input.hueco { background: #d9f3e1; border-bottom-color: var(--ok-bd); }
     .item.bad input.hueco { background: #ffe0e0; border-bottom-color: var(--bad-bd); }
     input:focus-visible, select:focus-visible { outline: 3px solid var(--night); outline-offset: 2px; }
+    .vocab { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    .lista-vocab { margin: 0; padding: 0; list-style: none; }
+    .lista-vocab li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border: 2px solid #d8c6b0; border-radius: 12px; padding: 8px 12px; margin: 0 0 8px; background: #fffdf9; font-size: 21px; }
+    .lista-vocab li .fr { font-weight: 700; color: #0b3a78; }
+    .lista-vocab li .es { color: var(--muted); }
+    @media (max-width: 640px) { .vocab { grid-template-columns: 1fr; } }
     .omitida { color: var(--muted); font-size: 17px; font-style: italic; margin: -4px 0 12px 4px; }
     .asocia { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
     .lista-letras { margin: 0; padding: 0; list-style: none; }
@@ -309,21 +315,19 @@
     <img src="img/fiche-remediation.jpg" alt="Foto de la Fiche de Remédiation de francés">
   </details>
 
-  <section class="card" id="sec-1">
-    <h2><span class="n">1</span>Conjugue le verbe pouvoir au présent</h2>
-    <p class="nota-hoja">En la hoja dice «Conjugue le verbe <i>aller</i> au présent», pero en los espacios va el verbo <b>pouvoir</b>: <i>tu peux aller</i>, <i>un enfant peut jouer</i>. La parte 3 de la ficha también usa <i>peux</i> y <i>peut</i>.</p>
-    <table class="conj">
-      <caption>Le verbe pouvoir au présent</caption>
-      <tr><td>je</td><td class="v">peux</td></tr>
-      <tr><td>tu</td><td class="v">peux</td></tr>
-      <tr><td>il / elle / on</td><td class="v">peut</td></tr>
-      <tr><td>nous</td><td class="v">pouvons</td></tr>
-      <tr><td>vous</td><td class="v">pouvez</td></tr>
-      <tr><td>ils / elles</td><td class="v">peuvent</td></tr>
-    </table>
-    <p class="instr">Escribe <i>peux</i> o <i>peut</i> según quién hace la acción. Con <i>tu</i> se dice <b>peux</b>; con <i>il</i>, <i>elle</i> o un nombre (un enfant, mon chien, Léa) se dice <b>peut</b>.</p>
-    <div id="q-1"></div>
-    <div class="acciones-sec"><button type="button" class="btn ok" data-sec="1">Revisar esta parte</button></div>
+  <section class="card" id="sec-vocab">
+    <h2><span class="n">V</span>Vocabulaire</h2>
+    <p class="instr">Antes de empezar, lee y escucha estas palabras. Pulsa ▶ para oírlas en francés, despacio.</p>
+    <div class="vocab">
+      <div>
+        <p class="titulo-lista">Les actions</p>
+        <ul class="lista-vocab" id="vocab-acciones"></ul>
+      </div>
+      <div>
+        <p class="titulo-lista">Les mots clés</p>
+        <ul class="lista-vocab" id="vocab-palabras"></ul>
+      </div>
+    </div>
   </section>
 
   <section class="card" id="sec-2">
@@ -345,8 +349,26 @@
     <div class="acciones-sec"><button type="button" class="btn ok" data-sec="2">Revisar esta parte</button></div>
   </section>
 
+  <section class="card" id="sec-1">
+    <h2><span class="n">1</span>Conjugue le verbe pouvoir au présent</h2>
+    <p class="nota-hoja">En la hoja dice «Conjugue le verbe <i>aller</i> au présent», pero en los espacios va el verbo <b>pouvoir</b>: <i>tu peux aller</i>, <i>un enfant peut jouer</i>. La parte 3 de la ficha también usa <i>peux</i> y <i>peut</i>.</p>
+    <table class="conj">
+      <caption>Le verbe pouvoir au présent</caption>
+      <tr><td>je</td><td class="v">peux</td></tr>
+      <tr><td>tu</td><td class="v">peux</td></tr>
+      <tr><td>il / elle / on</td><td class="v">peut</td></tr>
+      <tr><td>nous</td><td class="v">pouvons</td></tr>
+      <tr><td>vous</td><td class="v">pouvez</td></tr>
+      <tr><td>ils / elles</td><td class="v">peuvent</td></tr>
+    </table>
+    <p class="instr">Escribe <i>peux</i> o <i>peut</i> según quién hace la acción. Con <i>tu</i> se dice <b>peux</b>; con <i>il</i>, <i>elle</i> o un nombre (un enfant, mon chien, Léa) se dice <b>peut</b>.</p>
+    <div id="q-1"></div>
+    <div class="acciones-sec"><button type="button" class="btn ok" data-sec="1">Revisar esta parte</button></div>
+  </section>
+
   <section class="card" id="sec-3">
     <h2><span class="n">3</span>Mets en ordre les phrases</h2>
+    <p class="nota-hoja">Orden de la frase en francés: <b>sujet + verbe conjugué + infinitif / complément</b>. Por ejemplo: <i>Tu</i> + <i>peux</i> + <i>aller à la plage</i>.</p>
     <p class="instr">Toca las palabras en el orden correcto para formar la frase. Empieza por la palabra que tiene mayúscula (<i>Tu</i>, <i>Il</i>, <i>Je</i>, <i>Elle</i>), sigue con <i>peux</i> o <i>peut</i>, luego el verbo y al final el lugar. Si te equivocas, toca una palabra de la frase para devolverla.</p>
     <div id="q-3"></div>
     <div class="acciones-sec"><button type="button" class="btn ok" data-sec="3">Revisar esta parte</button></div>
@@ -603,10 +625,10 @@
       else it.fill();
       clearMark(it);
       it.box.classList.add("ok");
-      it.fb.textContent = "Respuesta correcta: " + it.official + (it.kind === "order" ? " " : ". ") + it.whyOk;
+      it.fb.textContent = "Respuesta correcta: " + it.official + (it.kind === "order" ? " = " : ". ") + it.whyOk;
     });
     updateScore();
-    document.getElementById("sec-1").scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("sec-vocab").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function clearAll() {
@@ -623,7 +645,7 @@
   /* ---------- Contenido ---------- */
   addGap("1", { num: 1, before: "En été, tu", after: "aller à la plage avec tes amis.", official: "peux", say: "En été, tu peux aller à la plage avec tes amis.",
     whyOk: "El sujeto es tu, y con tu se dice peux: tu peux aller.", whyBad: "Mira quién hace la acción: es tu. Con tu se escribe peux, con x.",
-    afterNote: "La frase 2 de la hoja está en blanco, por eso no aparece aquí." });
+    afterNote: "La hoja tiene solo seis frases (tu, un enfant, tu, mon chien, tu, Léa); la frase 2 no aparece en la hoja." });
   addGap("1", { num: 3, before: "En hiver, un enfant", after: "jouer avec la neige dans la montagne.", official: "peut", say: "En hiver, un enfant peut jouer avec la neige dans la montagne.",
     whyOk: "Un enfant es como il, y con il se dice peut: un enfant peut jouer.", whyBad: "Un enfant es una sola persona, como il o elle. Con il o elle se escribe peut, con t." });
   addGap("1", { num: 4, before: "Au printemps, tu", after: "cueillir des fleurs dans le champ.", official: "peux", say: "Au printemps, tu peux cueillir des fleurs dans le champ.",
@@ -647,13 +669,34 @@
     whyOk: "Nadar en el mar va con las olas y el agua salada en verano.", whyBad: "Nager dans la mer: piensa en las olas (les vagues) y el agua salada (l'eau salée)." });
 
   addOrder("3", { num: 1, words: ["la plage", "à", "peux", "Tu", "aller"], official: "Tu peux aller à la plage.",
-    whyOk: "Tu peux aller à la plage: Tú puedes ir a la playa.", whyBad: "Empieza por Tu, luego peux, luego aller y al final à la plage." });
+    whyOk: "Tú puedes ir a la playa.", whyBad: "Empieza por Tu, luego peux, luego aller y al final à la plage." });
   addOrder("3", { num: 2, words: ["dans", "peut", "Il", "jardin", "courir", "le"], official: "Il peut courir dans le jardin.",
-    whyOk: "Il peut courir dans le jardin: Él puede correr en el jardín. Recuerda: dans le jardin.", whyBad: "Empieza por Il, luego peut, luego courir y al final dans le jardin (dans + le + jardin)." });
+    whyOk: "Él puede correr en el jardín. Recuerda: dans le jardin.", whyBad: "Empieza por Il, luego peut, luego courir y al final dans le jardin (dans + le + jardin)." });
   addOrder("3", { num: 3, words: ["fleurs", "des", "cueillir", "peux", "Je"], official: "Je peux cueillir des fleurs.",
-    whyOk: "Je peux cueillir des fleurs: Yo puedo recoger flores. Recuerda: des fleurs.", whyBad: "Empieza por Je, luego peux, luego cueillir y al final des fleurs." });
+    whyOk: "Yo puedo recoger flores. Recuerda: des fleurs.", whyBad: "Empieza por Je, luego peux, luego cueillir y al final des fleurs." });
   addOrder("3", { num: 4, words: ["la", "avec", "neige", "Elle", "jouer", "peut"], official: "Elle peut jouer avec la neige.",
-    whyOk: "Elle peut jouer avec la neige: Ella puede jugar con la nieve. Recuerda: avec la neige.", whyBad: "Empieza por Elle, luego peut, luego jouer y al final avec la neige." });
+    whyOk: "Ella puede jugar con la nieve. Recuerda: avec la neige.", whyBad: "Empieza por Elle, luego peut, luego jouer y al final avec la neige." });
+
+
+  /* ---------- Vocabulaire ---------- */
+  function addVocab(listId, fr, es) {
+    var li = el("li");
+    li.appendChild(el("span", "fr", fr));
+    li.appendChild(el("span", "es", "= " + es));
+    li.appendChild(playBtn(fr));
+    document.getElementById(listId).appendChild(li);
+  }
+  addVocab("vocab-acciones", "jouer avec la neige", "jugar con la nieve");
+  addVocab("vocab-acciones", "cueillir des fleurs", "recoger flores");
+  addVocab("vocab-acciones", "aller à la plage", "ir a la playa");
+  addVocab("vocab-acciones", "courir dans le jardin", "correr en el jardín");
+  addVocab("vocab-acciones", "nager dans la mer", "nadar en el mar");
+  addVocab("vocab-palabras", "la neige", "la nieve");
+  addVocab("vocab-palabras", "la montagne", "la montaña");
+  addVocab("vocab-palabras", "les fleurs", "las flores");
+  addVocab("vocab-palabras", "la plage", "la playa");
+  addVocab("vocab-palabras", "le jardin", "el jardín");
+  addVocab("vocab-palabras", "la mer", "el mar");
 
   document.querySelectorAll(".btn.ok[data-sec]").forEach(function (b) {
     b.addEventListener("click", function () { reviewSec(b.getAttribute("data-sec")); });
